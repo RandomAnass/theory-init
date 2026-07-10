@@ -1,0 +1,162 @@
+[
+  {
+    "dataset": "concrete",
+    "pair": "he-he",
+    "n_pairs": 6,
+    "naive_barrier_med": 1.114044763430139,
+    "aligned_barrier_med": 0.8228921827213782,
+    "naive_minus_aligned_med": 0.17970919681937453,
+    "naive_dist_med": 31.600007423994313,
+    "aligned_dist_med": 25.003193820971582
+  },
+  {
+    "dataset": "concrete",
+    "pair": "theory-theory",
+    "n_pairs": 6,
+    "naive_barrier_med": 0.6049247607038546,
+    "aligned_barrier_med": 0.4759045719031102,
+    "naive_minus_aligned_med": 0.0,
+    "naive_dist_med": 13.930927386637656,
+    "aligned_dist_med": 13.917061780664355
+  },
+  {
+    "dataset": "concrete",
+    "pair": "orthogonal-orthogonal",
+    "n_pairs": 6,
+    "naive_barrier_med": 0.8224515155445837,
+    "aligned_barrier_med": 0.4400394411352377,
+    "naive_minus_aligned_med": 0.36531143094739343,
+    "naive_dist_med": 22.28203258381271,
+    "aligned_dist_med": 17.1758259089914
+  },
+  {
+    "dataset": "concrete",
+    "pair": "he-theory",
+    "n_pairs": 16,
+    "naive_barrier_med": 1.7605812440828272,
+    "aligned_barrier_med": 4.161943742293544,
+    "naive_minus_aligned_med": -2.2536147936451627,
+    "naive_dist_med": 27.489484104100995,
+    "aligned_dist_med": 23.580876205923516
+  },
+  {
+    "dataset": "e2_logp",
+    "pair": "he-he",
+    "n_pairs": 6,
+    "naive_barrier_med": 0.8054560929073133,
+    "aligned_barrier_med": 1.0425656491882724,
+    "naive_minus_aligned_med": -0.09021523003437382,
+    "naive_dist_med": 29.90211641255545,
+    "aligned_dist_med": 25.775093317287194
+  },
+  {
+    "dataset": "e2_logp",
+    "pair": "theory-theory",
+    "n_pairs": 6,
+    "naive_barrier_med": 0.4766107997530694,
+    "aligned_barrier_med": 0.40824953740628356,
+    "naive_minus_aligned_med": 0.011926488973094784,
+    "naive_dist_med": 16.387879637514253,
+    "aligned_dist_med": 15.917908512795952
+  },
+  {
+    "dataset": "e2_logp",
+    "pair": "orthogonal-orthogonal",
+    "n_pairs": 6,
+    "naive_barrier_med": 0.5318060973503261,
+    "aligned_barrier_med": 0.6902328681374477,
+    "naive_minus_aligned_med": -0.0902528931014005,
+    "naive_dist_med": 24.37966247820252,
+    "aligned_dist_med": 19.749976956249846
+  },
+  {
+    "dataset": "e2_logp",
+    "pair": "he-theory",
+    "n_pairs": 16,
+    "naive_barrier_med": 0.693557469582281,
+    "aligned_barrier_med": 0.8617987118265058,
+    "naive_minus_aligned_med": -0.08617752118120842,
+    "naive_dist_med": 27.184919929942634,
+    "aligned_dist_med": 23.54810288313101
+  },
+  {
+    "dataset": "energy",
+    "pair": "he-he",
+    "n_pairs": 6,
+    "naive_barrier_med": 0.8443240480872678,
+    "aligned_barrier_med": 0.6285888064288059,
+    "naive_minus_aligned_med": 0.2111407744301098,
+    "naive_dist_med": 29.20975019280788,
+    "aligned_dist_med": 22.871814888087602
+  },
+  {
+    "dataset": "energy",
+    "pair": "theory-theory",
+    "n_pairs": 6,
+    "naive_barrier_med": 0.5531243400767064,
+    "aligned_barrier_med": 0.5111266190010693,
+    "naive_minus_aligned_med": 0.041997721075637096,
+    "naive_dist_med": 10.309764792833988,
+    "aligned_dist_med": 10.17750351967482
+  },
+  {
+    "dataset": "energy",
+    "pair": "orthogonal-orthogonal",
+    "n_pairs": 6,
+    "naive_barrier_med": 0.8004486876837421,
+    "aligned_barrier_med": 0.3295820855194716,
+    "naive_minus_aligned_med": 0.5263590374278895,
+    "naive_dist_med": 18.49660920053814,
+    "aligned_dist_med": 15.50340719656182
+  },
+  {
+    "dataset": "energy",
+    "pair": "he-theory",
+    "n_pairs": 16,
+    "naive_barrier_med": 0.8885368545661567,
+    "aligned_barrier_med": 0.43796693057978053,
+    "naive_minus_aligned_med": 0.37212806298455314,
+    "naive_dist_med": 25.621550532316164,
+    "aligned_dist_med": 22.344070985784928
+  },
+  {
+    "dataset": "yacht",
+    "pair": "he-he",
+    "n_pairs": 6,
+    "naive_barrier_med": 1.1966598830915398,
+    "aligned_barrier_med": 0.4272819795051487,
+    "naive_minus_aligned_med": 0.7415366790052216,
+    "naive_dist_med": 28.811151885477585,
+    "aligned_dist_med": 22.142839790696705
+  },
+  {
+    "dataset": "yacht",
+    "pair": "theory-theory",
+    "n_pairs": 6,
+    "naive_barrier_med": 0.28795115703141505,
+    "aligned_barrier_med": 0.20297095867701198,
+    "naive_minus_aligned_med": -0.003120049062147162,
+    "naive_dist_med": 8.142060645812975,
+    "aligned_dist_med": 7.987613413037348
+  },
+  {
+    "dataset": "yacht",
+    "pair": "orthogonal-orthogonal",
+    "n_pairs": 6,
+    "naive_barrier_med": 1.029785217257651,
+    "aligned_barrier_med": 0.10582804928175005,
+    "naive_minus_aligned_med": 0.9168713654129788,
+    "naive_dist_med": 18.180173192633468,
+    "aligned_dist_med": 14.814639565129664
+  },
+  {
+    "dataset": "yacht",
+    "pair": "he-theory",
+    "n_pairs": 16,
+    "naive_barrier_med": 1.1857636170213257,
+    "aligned_barrier_med": 0.5327550137061423,
+    "naive_minus_aligned_med": 0.675089219641408,
+    "naive_dist_med": 25.592369667592678,
+    "aligned_dist_med": 22.015542696792792
+  }
+]

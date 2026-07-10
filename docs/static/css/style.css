@@ -1,0 +1,474 @@
+/* ============================================================
+ * Theory-Init project page — TUM-accented Bulma overrides
+ * (single author site, ICML 2026 WSS workshop)
+ * ============================================================ */
+
+:root {
+  --tum-blue:    #0065BD;
+  --tum-blue-d:  #003D70;
+  --tum-blue-l:  #5B9BD5;
+  --tum-accent:  #E37222;
+  --ti-grey:     #4a4a4a;
+  --ti-bg-soft:  #f5f8fc;
+  --ti-bg-card:  #ffffff;
+  --ti-border:   #e3e8ee;
+  --ti-font: "Inter", "Noto Sans", -apple-system, BlinkMacSystemFont,
+             "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, sans-serif;
+}
+
+html, body {
+  font-family: var(--ti-font);
+  font-size: 16.5px;
+  scroll-behavior: smooth;
+  background: #fafbfd;
+  color: #2c2f33;
+}
+
+/* ---------- Sticky nav ---------- */
+
+.ti-navbar {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--ti-border);
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+.ti-navbar .navbar-brand strong { color: var(--tum-blue); }
+.ti-navbar .navbar-item {
+  color: var(--ti-grey);
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+.ti-navbar .navbar-item:hover { color: var(--tum-blue); background: transparent; }
+
+/* Bulma switches the navbar into desktop layout at >= 1024px, but with 14
+   nav entries the menu does not fit at 1024-1279 px. Force the burger
+   threshold up to 1280px: keep the mobile menu (collapsed under the burger)
+   until we have plenty of room for every label to fit on one line. */
+@media screen and (min-width: 1024px) and (max-width: 1279px) {
+  .ti-navbar .navbar-burger { display: block; }
+  .ti-navbar .navbar-menu { display: none; }
+  .ti-navbar .navbar-menu.is-active {
+    display: block;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+    padding: 0.5rem 0;
+  }
+  .ti-navbar .navbar-menu.is-active .navbar-end {
+    display: block;
+  }
+  .ti-navbar .navbar-menu.is-active .navbar-item {
+    display: block;
+    padding: 0.6rem 1.2rem;
+  }
+}
+
+/* ---------- Hero / title ---------- */
+
+.ti-hero {
+  background: linear-gradient(135deg, #f5f8fc 0%, #ffffff 60%, #eaf2fb 100%);
+  padding: 3.5rem 1rem 2.5rem 1rem;
+  border-bottom: 1px solid var(--ti-border);
+}
+.ti-title {
+  font-weight: 700;
+  font-size: 2.15rem;
+  line-height: 1.18;
+  color: var(--tum-blue-d);
+  letter-spacing: -0.01em;
+}
+.ti-subtitle {
+  color: var(--ti-grey);
+  font-size: 1.05rem;
+  margin-top: 0.75rem;
+}
+.ti-byline {
+  margin-top: 1.4rem;
+  color: var(--ti-grey);
+  font-size: 0.95rem;
+}
+.ti-byline .ti-mail { color: #2c2f33; font-weight: 500; text-decoration: none; }
+.ti-byline .ti-mail:hover { color: var(--tum-blue); text-decoration: underline; }
+.ti-byline-sep { margin: 0 0.4rem; color: #b9bdc4; }
+.ti-venue-wrap { margin-top: 1.0rem; }
+.ti-venue-badge {
+  display: inline-block;
+  background: var(--tum-blue);
+  color: white;
+  padding: 0.45rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  box-shadow: 0 1px 3px rgba(0, 101, 189, 0.18);
+}
+/* Backward-compat: leave old class names in case anything still uses them. */
+.ti-author { font-size: 0.95rem; color: var(--ti-grey); font-weight: 400; }
+.ti-aff    { color: var(--ti-grey); font-size: 0.95rem; }
+.ti-mail a { color: var(--tum-blue); }
+
+/* ---------- Action buttons ---------- */
+
+.ti-actions { margin-top: 1.6rem; }
+.ti-actions .button {
+  border-radius: 999px;
+  font-weight: 600;
+  margin: 0.2rem 0.25rem;
+  padding-left: 1.1rem;
+  padding-right: 1.1rem;
+}
+.ti-actions .button.is-tum {
+  background: var(--tum-blue);
+  border-color: var(--tum-blue);
+  color: white;
+}
+.ti-actions .button.is-tum:hover { background: var(--tum-blue-d); border-color: var(--tum-blue-d); }
+.ti-actions .button.is-tum-outline {
+  background: white;
+  border-color: var(--tum-blue);
+  color: var(--tum-blue);
+}
+.ti-actions .button.is-tum-outline:hover { background: var(--ti-bg-soft); }
+.ti-actions .icon { margin-right: 0.45rem; }
+
+/* ---------- Section base ---------- */
+
+.ti-section {
+  padding: 2.6rem 1rem;
+  border-bottom: 1px solid var(--ti-border);
+}
+.ti-section h2.ti-h2 {
+  color: var(--tum-blue-d);
+  font-weight: 700;
+  font-size: 1.55rem;
+  letter-spacing: -0.005em;
+  margin-bottom: 0.4rem;
+}
+.ti-section h3.ti-h3 {
+  color: var(--tum-blue);
+  font-weight: 600;
+  font-size: 1.15rem;
+  margin-top: 1.2rem;
+  margin-bottom: 0.4rem;
+}
+.ti-anchor-pad { scroll-margin-top: 70px; }
+
+.ti-tldr {
+  background: var(--ti-bg-soft);
+  border-left: 4px solid var(--tum-blue);
+  padding: 1.1rem 1.3rem;
+  border-radius: 0 6px 6px 0;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: #232529;
+}
+
+/* ---------- Figures ---------- */
+
+.ti-fig {
+  background: white;
+  border: 1px solid var(--ti-border);
+  border-radius: 8px;
+  padding: 0.8rem;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+.ti-fig img { max-width: 100%; height: auto; }
+.ti-fig figcaption {
+  font-size: 0.88rem;
+  color: var(--ti-grey);
+  margin-top: 0.6rem;
+  text-align: left;
+  line-height: 1.45;
+}
+.ti-fig figcaption .lbl {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--tum-blue);
+  margin-right: 0.3em;
+}
+
+/* ---------- Tabs (future directions, etc.) ---------- */
+
+.ti-tabs { margin-top: 0.6rem; }
+.ti-tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  border-bottom: 2px solid var(--ti-border);
+  margin-bottom: 1.2rem;
+}
+.ti-tab {
+  background: none;
+  border: none;
+  padding: 0.55rem 1.1rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ti-grey);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  font-family: inherit;
+  transition: color 0.15s, border-color 0.15s;
+}
+.ti-tab:hover { color: var(--tum-blue); }
+.ti-tab.is-active {
+  color: var(--tum-blue-d);
+  border-bottom-color: var(--tum-blue);
+}
+.ti-tab-panel { display: none; }
+.ti-tab-panel.is-active { display: block; animation: ti-tab-fade 0.18s ease-in; }
+@keyframes ti-tab-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Sub-tabs (nested inside a parent ti-tab-panel) get lighter chrome so the
+   top-level / sub-level distinction is visible. */
+.ti-tab-panel .ti-tabs .ti-tab-bar {
+  border-bottom-width: 1px;
+  border-bottom-color: #d8dde4;
+  margin-bottom: 0.9rem;
+}
+.ti-tab-panel .ti-tabs .ti-tab {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.ti-tab-panel .ti-tabs .ti-tab.is-active {
+  color: var(--tum-blue);
+  border-bottom-color: var(--tum-blue-l);
+}
+
+/* Layer-1 diagram (inline SVG, used in Stage 2 sub-tab) */
+.ti-layer1 { display: flex; gap: 1.4rem; align-items: flex-start; margin: 0.8rem 0 0.4rem 0; flex-wrap: wrap; }
+.ti-layer1 > svg { flex: 0 0 auto; max-width: 100%; height: auto; }
+.ti-layer1-legend { flex: 1 1 280px; font-size: 0.88rem; color: var(--ti-grey); line-height: 1.5; }
+.ti-layer1-legend .legend-row { display: flex; align-items: center; gap: 0.5rem; margin: 0.2rem 0; }
+.ti-layer1-legend .swatch { width: 14px; height: 14px; border-radius: 2px; border: 1px solid rgba(0,0,0,0.1); flex-shrink: 0; }
+
+/* Sigma-regime chip row (Stage 3 sub-tab) */
+.ti-sigma-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0.8rem; margin: 0.6rem 0; }
+@media screen and (max-width: 720px) { .ti-sigma-row { grid-template-columns: 1fr; } }
+.ti-sigma-card {
+  background: var(--ti-bg-soft);
+  border: 1px solid var(--ti-border);
+  border-left: 4px solid var(--tum-blue);
+  border-radius: 6px;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.92rem;
+}
+.ti-sigma-card .sigma-label { font-weight: 600; color: var(--tum-blue-d); }
+.ti-sigma-card .sigma-val { font-family: "JetBrains Mono", Consolas, monospace; font-size: 0.88rem; color: #2c2f33; }
+
+/* ---------- Tables ---------- */
+
+.ti-table {
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 0.92rem;
+}
+.ti-table thead th {
+  background: var(--ti-bg-soft) !important;
+  color: var(--tum-blue-d);
+  font-weight: 600;
+  border-bottom: 2px solid var(--tum-blue-l);
+}
+.ti-table tbody tr.ti-row-mid { border-top: 1px dashed #d0d6de; }
+.ti-table .ti-best { font-weight: 700; color: var(--tum-blue-d); }
+.ti-table caption {
+  caption-side: bottom;
+  font-size: 0.83rem;
+  color: var(--ti-grey);
+  padding-top: 0.5rem;
+}
+
+/* ---------- Theory cards ---------- */
+
+.ti-theory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 0.6rem; }
+@media screen and (max-width: 900px) { .ti-theory-grid { grid-template-columns: minmax(0, 1fr); } }
+.ti-theory-card {
+  background: white;
+  border: 1px solid var(--ti-border);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+  min-width: 0;
+}
+.ti-theory-card h3,
+.ti-theory-card h4 {
+  color: var(--tum-blue);
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  font-size: 1rem;
+}
+.ti-theory-card .ti-formula {
+  background: var(--ti-bg-soft);
+  padding: 0.5rem 0.7rem;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  margin: 0.4rem 0;
+  overflow-x: auto;
+}
+.ti-theory-card .ti-interp {
+  color: #2f3338;
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+/* ---------- Bound box (key inequality) ---------- */
+.ti-bound-box {
+  background: white;
+  border: 1px solid var(--tum-blue-l);
+  border-left: 4px solid var(--tum-blue);
+  border-radius: 6px;
+  padding: 1rem 1.1rem;
+  margin: 1rem 0;
+}
+.ti-bound-box .ti-bound-label {
+  color: var(--tum-blue);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- BibTeX block ---------- */
+.ti-bibtex-wrap {
+  position: relative;
+  background: #1e2126;
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  overflow: hidden;
+}
+.ti-bibtex-wrap pre {
+  background: transparent;
+  color: #e6e8eb;
+  font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  font-size: 0.85rem;
+  margin: 0;
+  white-space: pre;
+  overflow-x: auto;
+}
+.ti-bibtex-copy {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  background: var(--tum-blue);
+  color: white;
+  border: 0;
+  font-weight: 600;
+  padding: 0.4rem 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+.ti-bibtex-copy:hover { background: var(--tum-blue-d); }
+.ti-bibtex-copy.copied { background: #2e8b57; }
+
+/* ---------- Gallery dropdown ---------- */
+.ti-gallery {
+  background: white;
+  border: 1px solid var(--ti-border);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+}
+.ti-gallery-controls { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+.ti-gallery-controls label { font-size: 0.88rem; font-weight: 600; color: var(--tum-blue-d); display: block; margin-bottom: 0.2rem; }
+.ti-gallery-controls .select { width: 100%; }
+.ti-gallery .ti-gallery-stage {
+  background: var(--ti-bg-soft);
+  border-radius: 6px;
+  padding: 0.7rem;
+  text-align: center;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ti-gallery .ti-gallery-stage img { max-width: 100%; max-height: 540px; }
+.ti-gallery-caption {
+  font-size: 0.9rem;
+  color: var(--ti-grey);
+  margin-top: 0.6rem;
+  line-height: 1.5;
+}
+
+/* ---------- FAQ ---------- */
+.ti-faq details {
+  background: white;
+  border: 1px solid var(--ti-border);
+  border-radius: 6px;
+  margin-bottom: 0.6rem;
+  padding: 0.75rem 1rem;
+  transition: background 0.15s;
+}
+.ti-faq details[open] { background: var(--ti-bg-soft); }
+.ti-faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--tum-blue-d);
+  list-style: none;
+  position: relative;
+  padding-right: 1.5rem;
+}
+.ti-faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: var(--tum-blue);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+.ti-faq details[open] summary::after { content: "\2212"; }
+.ti-faq .ti-faq-body {
+  padding-top: 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #2c2f33;
+}
+
+/* ---------- Reproducibility ---------- */
+.ti-repro-cmd {
+  background: #1e2126;
+  color: #b8e3ff;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  border-radius: 6px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.88rem;
+  overflow-x: auto;
+}
+
+/* ---------- Footer ---------- */
+.ti-footer {
+  background: var(--tum-blue-d);
+  color: #d8e7f5;
+  padding: 2.2rem 1rem 1.6rem;
+  text-align: center;
+  font-size: 0.92rem;
+}
+.ti-footer a { color: #ffffff; text-decoration: underline; }
+.ti-footer .ti-foot-small { color: #98b4cf; font-size: 0.8rem; margin-top: 0.8rem; }
+
+/* ---------- Utility ---------- */
+.ti-mono { font-family: "JetBrains Mono", Consolas, monospace; }
+.ti-muted { color: var(--ti-grey); }
+.ti-tag-pill {
+  display: inline-block;
+  background: var(--ti-bg-soft);
+  color: var(--tum-blue-d);
+  border-radius: 999px;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-right: 0.4rem;
+  margin-bottom: 0.3rem;
+}
+
+/* MathJax: keep displayed maths from forcing horizontal scroll on tiny phones */
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }

@@ -1,0 +1,72 @@
+## Smoke-test config (minimal); to verify the pipeline end-to-end.
+
+experiment_name: smoke
+out_root: results
+log_root: logs
+ckpt_root: checkpoints
+
+data:
+  vocab_size: 8
+  seq_len: 16
+  n_triggers: 2
+  trigger_rate: 0.10
+  bigram_temp: 1.0
+  induction_strength: 0.95
+  seed: 42
+  n_train: 256
+  n_val: 64
+  n_test: 64
+
+model:
+  d_model: 32
+  n_heads: 2
+  d_head: 16
+  n_layers: 2
+  use_mlp: true
+  mlp_mult: 2
+  pos_embed: learned
+  tie_unembed: false
+  pre_norm: true
+  attn_dropout: 0.0
+  resid_dropout: 0.0
+  layer_norm_eps: 1.0e-5
+
+train:
+  epochs: 5
+  batch_size: 64
+  lr: 3.0e-4
+  weight_decay: 0.0
+  grad_clip: 1.0
+  eval_every_epoch: 1
+  log_every_step: 100
+  n_workers: 0
+  use_amp: false
+  label_smoothing: 0.0
+
+init_schemes:
+  - random
+  - identity
+  - head_theory_strong
+
+head_theory:
+  pad_sigma: 0.02
+  use_mlp_random: true
+
+head_theory_strong:
+  epsilon: 0.05
+  head_strength: 1.0
+
+head_theory_moderate:
+  epsilon: 0.20
+  head_strength: 1.0
+
+seeds: [0, 1]
+
+lmc:
+  n_alphas: 11
+  match_n_restarts: 1
+  eval_batch_size: 64
+
+device: cuda
+deterministic: true
+log_level: INFO

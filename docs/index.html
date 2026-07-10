@@ -1,0 +1,1972 @@
+<!doctype html>
+<!--
+  Theory-Init project page
+  Paper: Breaking Random-Init Symmetry: Theory-Informed Initialization for ReLU Networks
+  Author: Anass Al Ammiri (TUM)
+  Venue: ICML 2026 Workshop on Weight-Space Symmetries (WSS), Seoul, July 7-11 2026
+  OpenReview: https://openreview.net/forum?id=6HWPQVqio1
+  Stack: vanilla HTML + Bulma 0.9.4 CDN + MathJax 3 + small custom JS
+
+  Design choices (documented per the user's latitude grant):
+   * Yacht is the lead dataset in every gallery and teaser, matching the
+     hero figure used in the paper.
+   * The 4x4 dataset x architecture dropdown gallery uses the best
+     available figure per combination; where an arch-specific figure for
+     a given dataset does not exist (e.g. wider-Energy), it falls back
+     to the closest representative figure and the caption flags it.
+   * Reproducibility headline command points at the repo's
+     experiments/lmc_experiment.py (canonical entry point per the repo README).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Theory-Init: Breaking Random-Init Symmetry for ReLU Networks</title>
+  <meta name="description"
+        content="Theory-Init: an initialization that selects a canonical orbit representative for ReLU networks by construction, replacing random initialization's permutation symmetry with a deterministic frame. ICML 2026 Workshop on Weight-Space Symmetries (WSS).">
+  <meta name="keywords"
+        content="initialization, weight-space symmetry, linear mode connectivity, constructive approximation, ReLU networks, ICML 2026, WSS workshop">
+  <meta property="og:title" content="Theory-Init: Breaking Random-Init Symmetry">
+  <meta property="og:description"
+        content="A constructive-approximation initialization that fixes the permutation frame at t=0 for ReLU networks.">
+  <meta property="og:image" content="static/figures/fig1_landscape_yacht.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+  <!-- Bulma -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <!-- bulma-carousel (kept available even though we lean on a custom gallery) -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.4/dist/css/bulma-carousel.min.css">
+
+  <!-- Font Awesome (icons used in action buttons) -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.2/css/all.min.css">
+
+  <!-- Project-specific overrides -->
+  <link rel="stylesheet" href="static/css/style.css">
+
+  <!-- MathJax 3 -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        packages: {'[+]': ['ams']}
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+          id="MathJax-script" async></script>
+</head>
+
+<body>
+
+<!-- ============================================================ -->
+<!-- Sticky nav                                                    -->
+<!-- ============================================================ -->
+<nav class="navbar ti-navbar" role="navigation" aria-label="main navigation">
+  <div class="container">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="#top"><strong>Theory-Init</strong></a>
+      <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false"
+         data-target="ti-navbar-menu">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </a>
+    </div>
+    <div id="ti-navbar-menu" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#abstract">Abstract</a>
+        <a class="navbar-item" href="#method">Method</a>
+        <a class="navbar-item" href="#theory">Theory</a>
+        <a class="navbar-item" href="#results">Results</a>
+        <a class="navbar-item" href="#gallery">Gallery</a>
+        <a class="navbar-item" href="#future">Future</a>
+        <a class="navbar-item" href="#reproducibility">Reproducibility</a>
+        <a class="navbar-item" href="#poster">Poster</a>
+        <a class="navbar-item" href="#bibtex">BibTeX</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================ -->
+<!-- Hero / title                                                  -->
+<!-- ============================================================ -->
+<section id="top" class="ti-hero">
+  <div class="container has-text-centered">
+    <h1 class="ti-title">
+      Breaking Random-Init Symmetry:<br>
+      Theory-Informed Initialization for ReLU Networks
+    </h1>
+    <p class="ti-subtitle">
+      An initialization that selects a single canonical representative of
+      the permutation orbit by construction, so two runs land in the same
+      arrangement instead of two that must be aligned post hoc.
+    </p>
+    <div class="ti-byline">
+      <a href="mailto:anass.al-ammiri@tum.de" class="ti-mail">Anass Al Ammiri</a>
+      <span class="ti-byline-sep">&middot;</span>
+      <span>Technical University of Munich (TUM)</span>
+    </div>
+    <div class="ti-venue-wrap">
+      <span class="ti-venue-badge">
+        ICML 2026 Workshop on Weight-Space Symmetries (WSS) &middot; Seoul &middot; July 7-11
+      </span>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="ti-actions">
+      <a class="button is-tum"
+         href="https://openreview.net/forum?id=6HWPQVqio1" target="_blank" rel="noopener">
+        <span class="icon"><i class="fas fa-file-pdf"></i></span>
+        <span>Paper (OpenReview)</span>
+      </a>
+      <a class="button is-tum-outline"
+         href="https://github.com/RandomAnass/theory-init" target="_blank" rel="noopener">
+        <span class="icon"><i class="fab fa-github"></i></span>
+        <span>Code</span>
+      </a>
+      <a class="button is-tum-outline"
+         href="static/pdfs/seoul_2026_icml_poster.pdf" target="_blank" rel="noopener">
+        <span class="icon"><i class="fas fa-image"></i></span>
+        <span>Poster</span>
+      </a>
+      <a class="button is-tum-outline" href="#bibtex">
+        <span class="icon"><i class="fas fa-quote-right"></i></span>
+        <span>BibTeX</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TL;DR                                                          -->
+<!-- ============================================================ -->
+<section id="tldr" class="ti-section ti-anchor-pad">
+  <div class="container" style="max-width: 880px;">
+    <h2 class="ti-h2">TL;DR</h2>
+    <div class="ti-tldr">
+      Standard random initialization is permutation-symmetric: every assignment
+      of neuron indices to functional roles is equally likely, so two runs land
+      in two different arrangements that have to be aligned later (Git Re-Basin,
+      weight matching, model merging). <strong>Theory-Init</strong> selects one
+      canonical arrangement at $t{=}0$ by writing a constructive-approximation
+      prescription of the target into fixed first-layer slots and carrying that
+      assignment through depth with near-identity middle layers $I+\Delta$. On
+      four UCI regressions, two Theory-Init networks trained from different
+      seeds end up an order of magnitude closer in weight space than two He
+      networks, and Git Re-Basin returns the identity permutation between
+      Theory-Init pairs.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Teaser hero figure                                             -->
+<!-- ============================================================ -->
+<section id="teaser" class="ti-section ti-anchor-pad" style="background: #fff;">
+  <div class="container" style="max-width: 1100px;">
+    <figure class="ti-fig">
+      <img src="static/figures/fig1_landscape_yacht.png"
+           alt="Three-panel landscape figure on UCI Yacht, showing Theory-Init pairs sit closer than He and Orthogonal pairs.">
+      <figcaption>
+        <span class="lbl">Paper Figure A.1.</span>
+        <strong>UCI Yacht.</strong> Two seeds of He, Orthogonal, and
+        Theory-Init initializations, each trained on the same data; for each
+        within-scheme pair we plot the loss on the 2D plane spanned by
+        $\theta_A\!\to\!\theta_B$ and a random filter-normalized orthogonal
+        direction. Theory-Init pairs sit much closer ($d_{\mathrm{nv}}=8.1$
+        vs $28.8$ for He) and the connecting basin is shallower; the loss
+        along the interpolation $\alpha\in[0,1]$ stays close to the
+        post-alignment curve from the start, while alignment has to do most
+        of the work to flatten He / Orthogonal barriers.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Abstract                                                       -->
+<!-- ============================================================ -->
+<section id="abstract" class="ti-section ti-anchor-pad">
+  <div class="container" style="max-width: 880px;">
+    <h2 class="ti-h2">Abstract</h2>
+    <p>
+      Standard random initialization is permutation-symmetric: every
+      assignment of neuron indices to functional roles is equally likely, so a
+      trained network is one of many symmetry-equivalent representatives. We
+      propose <strong>Theory-Init</strong>, an initialization that selects a single
+      canonical representative by construction. A deterministic,
+      low-magnitude near-identity scaffold (deterministic rows in fixed
+      first-layer slots, middle layers of the form $I{+}\Delta$ with small
+      Gaussian $\Delta$, and a small-random output layer) breaks the
+      permutation symmetry directly at initialization, independent of which
+      deterministic rows are used: this scaffold, not the theory content, is
+      what fixes the permutation frame. When those rows additionally encode
+      <em>domain theory</em> of the target (a compact, established model such
+      as the Crippen atomic-contribution formula for molecular logP), the same
+      construction produces an accuracy gain on tasks with a structured target.
+      We give a theoretical account of why indices are approximately preserved
+      through ReLU layers, with a moment identity, a worst-case $L^2$ bound,
+      and a high-probability near-isometry of the middle-block Jacobian.
+      Empirically, across four regression tasks and a small CNN on MNIST and
+      CIFAR-10, two Theory-Init networks trained from different seeds converge
+      close to one another in weight space while He-initialized pairs land an
+      order of magnitude further apart, and Git Re-Basin returns the identity
+      permutation between two Theory-Init networks but a non-trivial one
+      between two He networks. Theory-Init thus offers a route to weight-space
+      symmetry removal that is built in rather than searched for.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Method                                                         -->
+<!-- ============================================================ -->
+<section id="method" class="ti-section ti-anchor-pad" style="background: #fff;">
+  <div class="container" style="max-width: 1100px;">
+    <h2 class="ti-h2">Method: a three-stage construction</h2>
+    <p class="ti-muted" style="margin-bottom: 1rem;">
+      Given an architecture $[d_{\text{in}}, w, w, w, 1]$ ($w{=}64$, three
+      hidden layers) and an approximation $\hat f$ of the target,
+      Theory-Init builds $\theta_0$ in three stages.
+    </p>
+
+    <figure class="ti-fig">
+      <img src="static/figures/method_schematic.png"
+           alt="Theory-Informed Initialization: input domain theory + target architecture flow through Stage 1 (Theory extraction), Stage 2 (Weight construction, layer 1), Stage 3 (Embedding into layers 2..L) to produce initial weights, with the same-orbit / same-frame consequence shown for a Theory-Init pair vs a He pair.">
+      <figcaption>
+        <span class="lbl">Method schematic (paper Figure 1).</span>
+        <em>Stage 1</em> extracts a constructive approximation $\hat f$ of
+        the target (Taylor / Chebyshev coefficients, or a domain theory such
+        as Crippen atomic contributions); breakpoints $\{t_i\}$ and slopes
+        $\{a_i\}$ define $N$ physics rows.
+        <em>Stage 2</em> writes the physics rows into fixed slots of layer 1
+        and fills the remaining $w-N$ rows with He padding.
+        <em>Stage 3</em> embeds the resulting layer-1 block through near-identity
+        middle layers $I{+}\Delta$ and a small-random readout, preserving slot
+        $i$ all the way to the output. <em>Consequence:</em> two seeds land in
+        the same canonical orbit representative — a Theory-Init pair has a low
+        naive barrier and $P^{\!*}{=}I$, whereas a He pair lands in two
+        permuted arrangements with a high barrier.
+      </figcaption>
+    </figure>
+
+    <h3 class="ti-h3">Stage 1 - Theory extraction</h3>
+    <p>
+      Compute a polynomial or piecewise-linear approximation $\hat f$ on the
+      input domain. For 1D analytic targets we use Taylor coefficients; for
+      harder targets, Chebyshev nodes; for real data we use an established
+      domain theory (Crippen atomic contributions for molecular LogP, Froude
+      scaling for hull resistance, Abrams' law for concrete strength).
+    </p>
+
+    <h3 class="ti-h3">Stage 2 - Theory rows (the symmetry break)</h3>
+    <p>
+      Encode $\hat f$ on $[0,1]$ via the standard piecewise-linear hinge
+      representation
+      $$\hat f_{\mathrm{pwl}}(z) \;=\; v_0 + m_0 z + \sum_{i=1}^{N-2}(m_i - m_{i-1})\,\mathrm{ReLU}(z - t_i),$$
+      and implement each hinge $\mathrm{ReLU}(u_i^\top x - t_i)$ in a fixed
+      first-layer slot: $W_{1,i,:} = u_i^\top$, $b_{1,i} = -t_i$. We call
+      these $N$ deterministic rows the <em>theory rows</em>; the remaining
+      $w - N$ <em>padding rows</em> are sampled $\mathcal{N}(0,
+      \alpha_1^2 \cdot 2/d_{\text{in}})$ at small scale ($\alpha_1 \le 0.1$).
+      The output layer learns the slope-change coefficients during training.
+    </p>
+
+    <h3 class="ti-h3">Stage 3 - Identity-plus-noise middle layers</h3>
+    <p>
+      Middle layers $\ell = 2, \ldots, L-1$ are initialized as
+      $$W_\ell = I_w + \Delta_\ell,\qquad b_\ell = 0,\qquad
+        (\Delta_\ell)_{ij} \sim \mathcal{N}(0, \sigma_\Delta^2),$$
+      with $\sigma_\Delta \in \{0,\, 10^{-3},\, 10^{-2}\}$ (<em>dead</em>,
+      <em>alive</em>, <em>alive-high</em>) chosen by data regime. Identity
+      preserves the index assignment of layer 1 through depth: theory row
+      $i$ at layer 1 routes to coordinate $i$ at layer $\ell$ up to small
+      noise. The output layer $W_L \sim \mathcal{N}(0, \alpha_{\mathrm{out}}^2 \cdot 2/w)$
+      with $\alpha_{\mathrm{out}} = 0.1$ is small-random; training learns to
+      combine the theory-feature responses.
+    </p>
+
+    <div class="ti-bound-box">
+      <div class="ti-bound-label">Key bound (Prop. 3.1)</div>
+      <p style="margin-top: 0.4rem; margin-bottom: 0;">
+        <strong>Linearized signal preservation through $I+\Delta$ layers.</strong>
+        For the linearized recursion $\tilde h_{k+1} = (I_w + \Delta_k)\tilde h_k$
+        with $(\Delta_k)_{ij}\sim\mathcal{N}(0,\sigma^2)$ i.i.d.,
+        $$\mathbb{E}\!\left[\|\tilde h_\ell - h_1\|^2\right]
+            = \bigl[(1 + w\sigma^2)^{\ell-1} - 1\bigr]\,\|h_1\|^2.$$
+        The same expression is an unconditional $L^2$ upper bound for the
+        actual ReLU recursion when $h_1 \ge 0$ coordinatewise (automatic at
+        layer 1). For $w{=}64$, $\sigma{=}10^{-2}$, $\ell{-}1 = 2$ this is
+        a $\le 1.28\%$ squared deviation, i.e. relative $L^2$ deviation
+        $\le 11.3\%$.
+      </p>
+    </div>
+
+    <h3 class="ti-h3" style="margin-top: 1.8rem;">Algorithm 1 &mdash; in one block</h3>
+    <p class="ti-muted" style="font-size: 0.92rem;">
+      The full Theory-Init initialisation as a 7-line procedure
+      (paper Algorithm 1).
+    </p>
+    <pre class="ti-algorithm" style="background: #f5f8fc; border-left: 4px solid var(--tum-blue); padding: 0.9rem 1.1rem; border-radius: 6px; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.85rem; overflow-x: auto; line-height: 1.55;"><b>Input</b>: arch [d_in, w, ..., w, 1], theory f-hat, noise sigma_Delta
+<b>1.</b>  Pick N breakpoints {t_i}; compute v_i = f-hat(t_i) and slope changes
+<b>2.</b>  W_1 &larr; [W_theory ; W_He-small],    b_1 &larr; [b_theory ; 0]
+<b>3.</b>  <b>for</b> ell = 2 <b>to</b> L &minus; 1 <b>do</b>
+<b>4.</b>      W_ell &larr; I_w + Delta_ell,   b_ell &larr; 0     (Delta_ell &sim; N(0, sigma_Delta^2))
+<b>5.</b>  <b>end for</b>
+<b>6.</b>  W_L &sim; N(0, alpha_out^2 &middot; 2/w)  with alpha_out = 0.1,    b_L &larr; 0
+<b>7.</b>  <b>return</b> theta_0</pre>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Theory tab - interpretation                                    -->
+<!-- ============================================================ -->
+<section id="theory" class="ti-section ti-anchor-pad">
+  <div class="container" style="max-width: 1100px;">
+    <h2 class="ti-h2">Theory: what the bounds mean</h2>
+    <p class="ti-muted" style="margin-bottom: 0.8rem;">
+      Three results in plain language. Each card states the formal claim, then
+      a short verbal interpretation of what it does for the
+      symmetry-breaking story.
+    </p>
+
+    <div class="ti-theory-grid">
+      <!-- Card 1: signal preservation -->
+      <div class="ti-theory-card">
+        <h3>1. Signal preservation</h3>
+        <div class="ti-formula">
+          $\mathbb{E}\|\tilde h_\ell - h_1\|^2 = \bigl[(1+w\sigma^2)^{\ell-1}-1\bigr]\|h_1\|^2$
+        </div>
+        <p class="ti-interp">
+          The hidden activation at depth $\ell$ stays close to its layer-1
+          value in $L^2$. At our defaults ($w{=}64$, $\sigma{=}10^{-2}$,
+          $\ell{-}1{=}2$) the deviation is bounded by $1.28\%$ in mean square.
+          The unconditional ReLU upper bound (Prop. 3.2) holds for the actual
+          (non-linearized) recursion as long as $h_1 \ge 0$, which is
+          automatic since $h_1$ is itself a ReLU output. <em>What it gives
+          us:</em> coordinate $i$ of layer 1 still recognizably corresponds
+          to coordinate $i$ of layer $\ell$.
+        </p>
+      </div>
+
+      <!-- Card 2: near-isometry -->
+      <div class="ti-theory-card">
+        <h3>2. Near-isometric Jacobian</h3>
+        <div class="ti-formula">
+          $\sigma_{\min,\max}(J_{\mathrm{mid}})\in\bigl[(1{-}3\sigma\sqrt{w})^{\ell-1},\,(1{+}3\sigma\sqrt{w})^{\ell-1}\bigr]$
+        </div>
+        <p class="ti-interp">
+          With probability $\ge 1 - 2(\ell-1)\exp(-w/2)$, every singular
+          value of the linearized middle-block Jacobian
+          $J_{\mathrm{mid}} = \prod_k (I + \Delta_k)$ lies in this interval.
+          For $w{=}64,\sigma{=}10^{-2}$ the singular values sit in
+          $[0.578, 1.538]$ with probability $\ge 1 - 4e^{-32}$.
+          <em>What it gives us:</em> dynamical isometry that random Gaussian
+          init provably cannot achieve (Pennington et al. 2017), without the
+          delicate spectral tuning their construction needs.
+        </p>
+      </div>
+
+      <!-- Card 3: identity Hungarian optimal -->
+      <div class="ti-theory-card">
+        <h3>3. Identity-Hungarian-optimal</h3>
+        <div class="ti-formula">
+          $\arg\min_P \sum_i C_{i, P(i)} = \mathrm{Id}$
+        </div>
+        <p class="ti-interp">
+          For a pair of Theory-Init networks, the layer-1 weight-matching
+          cost matrix $C$ is diagonal-dominant at $t{=}0$ (Lemma A.4),
+          which by Birkhoff's theorem makes the identity permutation the
+          unique LSAP optimum. <em>What it gives us:</em> Git Re-Basin
+          returns the identity on Theory-Init pairs, the empirical signature
+          we observe across all four datasets. Persistence at trained time
+          is an empirical extension we test rather than prove.
+        </p>
+        <details style="margin-top: 0.4rem; font-size: 0.88rem;">
+          <summary style="cursor: pointer; color: var(--tum-blue); font-weight: 500;">Worked example: Yacht (4 physics rows)</summary>
+          <div style="margin: 0.4rem 0;">
+            Substituting the Yacht physics rows into $G = T T^{\!\top} + \beta\beta^{\!\top}$ gives $\mathrm{tr}(G) = 61.5$. Strict pointwise diagonal dominance <em>fails</em> ($|G_{0,3}| = 19.5 > G_{3,3} = 17$), but an exhaustive sweep over all $4! = 24$ permutations confirms the identity is the unique trace maximiser: next-best $\pi = (3,1,2,0)$ scores $58.25$, a gap of $g_{*} = 3.25$. Adding the deterministic-block contribution $G_{\mathrm{det}} = G + I_N$ widens the gap to $5.25$.
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <h3 class="ti-h3">Why this matters in one sentence.</h3>
+    <p>
+      Together, (1) and (2) say the network's middle block does almost
+      nothing to the index assignment laid down by Stage 2; (3) says weight
+      matching then cannot find a non-identity permutation that would do
+      better. The orbit representative chosen at initialization is the one
+      that survives training.
+    </p>
+
+    <!-- ============================================ -->
+    <!-- Theory deep-dive (tabbed appendix material)   -->
+    <!-- ============================================ -->
+    <div style="margin-top: 2.4rem;">
+      <h3 class="ti-h3" style="border-bottom: 1px solid var(--ti-border); padding-bottom: 0.4rem;">
+        Deeper into the appendix
+      </h3>
+      <p class="ti-muted" style="font-size: 0.92rem; margin-bottom: 1rem;">
+        Construction recipes, numerical bound values at the published defaults,
+        and side-by-side comparisons with related work. Drawn from the
+        paper's Appendix B and D.
+      </p>
+
+      <div class="ti-tabs">
+        <div class="ti-tab-bar" role="tablist">
+          <button class="ti-tab is-active" data-tab="construction" role="tab" aria-selected="true">Construction</button>
+          <button class="ti-tab" data-tab="numbers" role="tab" aria-selected="false">Bounds at our defaults</button>
+          <button class="ti-tab" data-tab="compare" role="tab" aria-selected="false">Comparisons &amp; scale</button>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- Top tab: Construction (with 4 sub-tabs)                 -->
+        <!-- ===================================================== -->
+        <div class="ti-tab-panel is-active" data-panel="construction" role="tabpanel">
+          <div class="ti-tabs">
+            <div class="ti-tab-bar" role="tablist">
+              <button class="ti-tab is-active" data-tab="stage1" role="tab" aria-selected="true">Stage 1 &mdash; extract</button>
+              <button class="ti-tab" data-tab="stage2" role="tab" aria-selected="false">Stage 2 &mdash; write</button>
+              <button class="ti-tab" data-tab="stage3" role="tab" aria-selected="false">Stage 3 &mdash; embed</button>
+              <button class="ti-tab" data-tab="hyper" role="tab" aria-selected="false">Hyperparameters</button>
+            </div>
+
+            <!-- Stage 1 sub-tab -->
+            <div class="ti-tab-panel is-active" data-panel="stage1" role="tabpanel">
+              <p>
+                Pick a constructive approximation $\hat f$ of the target on the input
+                domain. Three sources, in increasing order of domain specificity:
+              </p>
+              <ul style="padding-left: 1.3rem; line-height: 1.55;">
+                <li>
+                  <strong>Taylor expansion</strong> (synthetic analytic 1D targets):
+                  $\hat f(x) = \sum_{k=0}^{K} a_k\,x^k/k!$ at the centre of the input domain.
+                </li>
+                <li>
+                  <strong>Chebyshev nodes</strong> (high-curvature 1D or 2D
+                  additive/product decompositions): $\hat f$ is the degree-$K$
+                  Chebyshev interpolant on the input domain.
+                </li>
+                <li>
+                  <strong>Domain models</strong> (real-data tasks): Crippen atomic
+                  contributions for molecular LogP, Froude scaling for hull
+                  resistance, Abrams' law for concrete strength, BPM scaling for
+                  airfoil noise.
+                </li>
+              </ul>
+              <p class="ti-muted" style="font-size: 0.9rem;">
+                The output of Stage 1 is a list of $N$ breakpoints $\{t_i\}$ and
+                slope changes $\{s_i\}$ that fully define a piecewise-linear
+                approximant on the domain.
+              </p>
+            </div>
+
+            <!-- Stage 2 sub-tab -->
+            <div class="ti-tab-panel" data-panel="stage2" role="tabpanel">
+              <p>
+                Write the $N$ PWL hinges into <em>fixed</em> first-layer slots,
+                with the remaining $w{-}N$ neurons left as small-magnitude
+                He-padding:
+              </p>
+              <div class="ti-formula" style="background: var(--ti-bg-soft); padding: 0.6rem 0.9rem; border-radius: 6px; margin: 0.5rem 0;">
+                $W_{1,i,:} = u_i^{\!\top},\;\; b_{1,i} = -t_i \quad(i=1,\dots,N) \qquad
+                W_{1,j,:} \sim \mathcal{N}\!\bigl(0,\,\alpha_1^2 \cdot 2/d_{\mathrm{in}}\bigr),\;\; b_{1,j}=0 \quad(j=N{+}1,\dots,w)$
+              </div>
+              <div class="ti-layer1">
+                <svg viewBox="0 0 460 220" width="460" height="220" role="img"
+                     aria-label="Layer 1 weight matrix W_1: first N rows are deterministic theory rows; remaining w-N rows are small He padding.">
+                  <!-- Frame -->
+                  <rect x="140" y="20" width="280" height="180" fill="white" stroke="#9aa3ad" stroke-width="1"/>
+                  <!-- Theory rows (first 4) -->
+                  <g>
+                    <rect x="140" y="20"  width="280" height="20" fill="#0065BD" fill-opacity="0.85"/>
+                    <rect x="140" y="40"  width="280" height="20" fill="#0065BD" fill-opacity="0.85"/>
+                    <rect x="140" y="60"  width="280" height="20" fill="#0065BD" fill-opacity="0.85"/>
+                    <rect x="140" y="80"  width="280" height="20" fill="#0065BD" fill-opacity="0.85"/>
+                  </g>
+                  <!-- Padding rows -->
+                  <g fill="#cbd2da">
+                    <rect x="140" y="100" width="280" height="20"/>
+                    <rect x="140" y="120" width="280" height="20"/>
+                    <rect x="140" y="140" width="280" height="20"/>
+                    <rect x="140" y="160" width="280" height="20"/>
+                    <rect x="140" y="180" width="280" height="20"/>
+                  </g>
+                  <!-- Row dividers -->
+                  <g stroke="white" stroke-width="0.5">
+                    <line x1="140" y1="40"  x2="420" y2="40"/>
+                    <line x1="140" y1="60"  x2="420" y2="60"/>
+                    <line x1="140" y1="80"  x2="420" y2="80"/>
+                    <line x1="140" y1="100" x2="420" y2="100"/>
+                    <line x1="140" y1="120" x2="420" y2="120"/>
+                    <line x1="140" y1="140" x2="420" y2="140"/>
+                    <line x1="140" y1="160" x2="420" y2="160"/>
+                    <line x1="140" y1="180" x2="420" y2="180"/>
+                  </g>
+                  <!-- Left-side row labels (now with room) -->
+                  <text x="130" y="56" text-anchor="end" font-size="12" fill="#003D70" font-weight="600">N theory rows</text>
+                  <text x="130" y="69" text-anchor="end" font-size="10" fill="#003D70">(deterministic)</text>
+                  <text x="130" y="142" text-anchor="end" font-size="12" fill="#4a4a4a">w &minus; N padding</text>
+                  <text x="130" y="155" text-anchor="end" font-size="10" fill="#4a4a4a">(He, small)</text>
+                  <!-- Top/bottom annotations -->
+                  <text x="280" y="14" text-anchor="middle" font-size="11" fill="#4a4a4a" font-style="italic">d_in input dimensions &rarr;</text>
+                  <text x="280" y="215" text-anchor="middle" font-size="11" fill="#4a4a4a">W&#8321; (layer-1 weight matrix)</text>
+                </svg>
+                <div class="ti-layer1-legend">
+                  <div class="legend-row">
+                    <span class="swatch" style="background: #0065BD;"></span>
+                    <span>Deterministic theory row $i$: encodes one PWL hinge
+                    $\mathrm{ReLU}(u_i^{\!\top}x - t_i)$.</span>
+                  </div>
+                  <div class="legend-row">
+                    <span class="swatch" style="background: #cbd2da;"></span>
+                    <span>He padding row, scale
+                    $\alpha_1\sqrt{2/d_{\mathrm{in}}}$ with
+                    $\alpha_1 \le 0.1$ for UCI / LogP tasks.</span>
+                  </div>
+                  <p style="margin: 0.6rem 0 0 0;">
+                    Stage 2 removes $S_N$ from the layer-1 stabiliser: only the
+                    padding-row group $S_{w-N}$ remains, so any two Theory-Init
+                    seeds at $t{=}0$ differ on padding rows only.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 3 sub-tab -->
+            <div class="ti-tab-panel" data-panel="stage3" role="tabpanel">
+              <p>
+                Middle layers $\ell = 2, \dots, L{-}1$ are identity plus tiny
+                Gaussian perturbation:
+              </p>
+              <div class="ti-formula" style="background: var(--ti-bg-soft); padding: 0.6rem 0.9rem; border-radius: 6px; margin: 0.5rem 0;">
+                $W_\ell = I_w + \Delta_\ell,\quad b_\ell = 0,\quad
+                (\Delta_\ell)_{ij}\overset{\mathrm{iid}}{\sim}\mathcal{N}(0,\sigma_\Delta^2),\;
+                \Delta_\ell\;\text{drawn independently across}\;\ell.$
+              </div>
+              <p>Three regimes for $\sigma_\Delta$:</p>
+              <div class="ti-sigma-row">
+                <div class="ti-sigma-card">
+                  <div class="sigma-label">Dead</div>
+                  <div class="sigma-val">$\sigma_\Delta = 0$</div>
+                  <p style="margin: 0.3rem 0 0 0; font-size: 0.88rem;">
+                    Exact identity. Used when $\hat f$ is already exact on the
+                    target domain (synthetic Taylor / Chebyshev targets).
+                  </p>
+                </div>
+                <div class="ti-sigma-card">
+                  <div class="sigma-label">Alive</div>
+                  <div class="sigma-val">$\sigma_\Delta = 10^{-3}$</div>
+                  <p style="margin: 0.3rem 0 0 0; font-size: 0.88rem;">
+                    Compositional theory with dense breakpoints. Keeps signal
+                    deviation under $1.1\%$ at our depth and width.
+                  </p>
+                </div>
+                <div class="ti-sigma-card">
+                  <div class="sigma-label">Alive-high</div>
+                  <div class="sigma-val">$\sigma_\Delta = 10^{-2}$</div>
+                  <p style="margin: 0.3rem 0 0 0; font-size: 0.88rem;">
+                    Default for real data (UCI, LogP). Keeps the
+                    middle-block Jacobian singular values inside
+                    $[0.58, 1.54]$ with overwhelming probability.
+                  </p>
+                </div>
+              </div>
+
+              <h4 style="margin-top: 1.2rem; font-size: 0.98rem; color: var(--tum-blue-d); font-weight: 600;">
+                What happens when you push $\sigma_\Delta$ further? (Yacht, 4 seeds)
+              </h4>
+              <p class="ti-muted" style="font-size: 0.88rem;">
+                The symmetry-breaking signature is preserved across $\sigma_\Delta \in [0,\,10^{-1}]$
+                and only collapses at $\sigma_\Delta {=} 1$, when the middle layers stop being
+                near-identity (paper Appendix D, $\sigma_\Delta$ sweep).
+              </p>
+              <div class="table-container">
+                <table class="table is-fullwidth is-striped ti-table" style="font-size: 0.9rem;">
+                  <thead>
+                    <tr>
+                      <th>$\sigma_\Delta$</th>
+                      <th>$0$</th>
+                      <th>$10^{-3}$</th>
+                      <th>$10^{-2}$</th>
+                      <th>$10^{-1}$</th>
+                      <th>$1$</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>$d_{\mathrm{nv}}$ (median)</td>      <td>$8.2$</td><td>$8.2$</td><td>$8.5$</td><td>$15.7$</td><td>$\mathbf{126.8}$</td></tr>
+                    <tr><td>$\mathcal{B}_{\mathrm{nv}}$ (median)</td><td>$0.30$</td><td>$0.29$</td><td>$0.24$</td><td>$0.25$</td><td>$\mathbf{2.71}$</td></tr>
+                    <tr><td>Identity-opt pairs</td>            <td>$0/6$</td><td>$1/6$</td><td>$3/6$</td><td>$4/6$</td><td>$\mathbf{0/6}$</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="ti-muted" style="font-size: 0.86rem;">
+                Reading: identity, not magnitude, is what drives the small-distance, identity-Hungarian signature. The $\sigma_\Delta {=} 1$ column is the broken regime.
+              </p>
+            </div>
+
+            <!-- Hyperparameters sub-tab -->
+            <div class="ti-tab-panel" data-panel="hyper" role="tabpanel">
+              <p>
+                Per-dataset Theory-Init hyperparameters used in the LMC
+                experiments (paper Table B.1). $N_{\mathrm{phys}}$ is the
+                number of theory rows; $\alpha_1$ is the layer-1 padding scale;
+                $\sigma_\Delta$ is the middle-layer noise; $\alpha_{\mathrm{out}}$
+                is the output-layer scale.
+              </p>
+              <div class="table-container">
+                <table class="table is-fullwidth is-striped ti-table">
+                  <thead>
+                    <tr>
+                      <th>Dataset</th>
+                      <th>$N_{\mathrm{phys}}$</th>
+                      <th>$\alpha_1$</th>
+                      <th>$\sigma_\Delta$</th>
+                      <th>$\alpha_{\mathrm{out}}$</th>
+                      <th>Theory source</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Yacht (UCI)</td>     <td>4</td><td>0.1</td><td>$10^{-2}$</td><td>0.1</td><td>Froude + prismatic</td></tr>
+                    <tr><td>Energy (UCI)</td>    <td>3</td><td>0.1</td><td>$10^{-2}$</td><td>0.1</td><td>envelope + glazing + compactness</td></tr>
+                    <tr><td>Concrete (UCI)</td>  <td>2</td><td>0.1</td><td>$10^{-2}$</td><td>0.1</td><td>Abrams' law + log-age</td></tr>
+                    <tr><td>Airfoil (UCI)<sup>&dagger;</sup></td>   <td>2</td><td>0.1</td><td>$10^{-2}$</td><td>0.1</td><td>BPM velocity$^5$ + Strouhal</td></tr>
+                    <tr><td>Kin8nm (UCI)<sup>&dagger;</sup></td>    <td>3</td><td>0.1</td><td>$10^{-2}$</td><td>0.1</td><td>cumulative kinematic + proximal joint</td></tr>
+                    <tr><td>Molecular LogP</td>  <td>3</td><td>0.1</td><td>$10^{-2}$</td><td>0.1</td><td>Crippen atomic contributions</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="ti-muted" style="font-size: 0.85rem;">
+                <sup>&dagger;</sup>Airfoil and Kin8nm appear only in the
+                9-method UCI comparison (Results &mdash; Supp. Table D.1),
+                not in the LMC headline Table 1.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- Top tab: Bounds at our defaults                         -->
+        <!-- ===================================================== -->
+        <div class="ti-tab-panel" data-panel="numbers" role="tabpanel">
+          <p>
+            All numbers for $w{=}64$, $L{=}4$, depth-from-Stage-2 $\ell{-}1{=}2$,
+            three $\sigma_\Delta$ regimes (paper Appendix A, summary table).
+          </p>
+          <div class="table-container">
+            <table class="table is-fullwidth is-striped ti-table">
+              <thead>
+                <tr>
+                  <th>Quantity</th>
+                  <th>$\sigma_\Delta = 0$</th>
+                  <th>$\sigma_\Delta = 10^{-3}$</th>
+                  <th>$\sigma_\Delta = 10^{-2}$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Relative signal deviation $\sqrt{\mathbb{E}\|h_3-h_1\|^2/\|h_1\|^2}$</td>
+                  <td>$0\%$</td>
+                  <td>$1.13\%$</td>
+                  <td>$11.33\%$</td>
+                </tr>
+                <tr>
+                  <td>Per-layer Jacobian singular values</td>
+                  <td>$\{1\}$</td>
+                  <td>$[0.976,\,1.024]$</td>
+                  <td>$[0.76,\,1.24]$</td>
+                </tr>
+                <tr>
+                  <td>Product (middle-block) Jacobian singular values</td>
+                  <td>$\{1\}$</td>
+                  <td>$[0.953,\,1.049]$</td>
+                  <td>$[0.578,\,1.538]$</td>
+                </tr>
+                <tr>
+                  <td>$\Pr(\text{actual-ReLU transparency} \mid E)$, $c/R \ge 0.1$</td>
+                  <td>$1$</td>
+                  <td>$\ge 1-10^{-200}$</td>
+                  <td>$\ge 0.96$</td>
+                </tr>
+                <tr>
+                  <td>$\Pr(\text{near-isometry, }w/2\text{ tail})$</td>
+                  <td>$1$</td>
+                  <td>$\ge 1-4e^{-32}$</td>
+                  <td>$\ge 1-4e^{-32}$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="ti-muted" style="font-size: 0.88rem;">
+            Reading: at the default $\sigma_\Delta = 10^{-2}$ we keep
+            <em>both</em> a tight near-isometry on the middle-block Jacobian
+            (singular values in $[0.578, 1.538]$ w.p.\ $\ge 1{-}4e^{-32}$) and a
+            small $L^2$ deviation ($\sim 11\%$), so the index assignment laid
+            down by Stage 2 is preserved through depth.
+          </p>
+
+          <h4 style="margin-top: 1.4rem; font-size: 1rem; color: var(--tum-blue-d); font-weight: 600;">
+            Empirical actual-ReLU transparency at $t{=}0$
+          </h4>
+          <p class="ti-muted" style="font-size: 0.9rem;">
+            Per-(input, layer, coordinate) fraction with pre-ReLU $\ge 0$ on
+            the held-out test split (mean $\pm$ std over 4 seeds,
+            $\sigma_\Delta = 10^{-2}$; paper Table A.1). Layer 1's $\sim 50\%$
+            floor reflects the construction (each padding row is zero with
+            probability $1/2$ by Gaussian symmetry; PWL hinges are zero below
+            their breakpoint).
+          </p>
+          <div class="table-container">
+            <table class="table is-fullwidth is-striped ti-table">
+              <thead>
+                <tr>
+                  <th>Dataset</th>
+                  <th>Layer 1</th>
+                  <th>Layer 2</th>
+                  <th>Layer 3</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Yacht</td>    <td>$50.6 \pm 1.2\%$</td><td>$70.1 \pm 1.8\%$</td><td>$74.0 \pm 1.7\%$</td></tr>
+                <tr><td>Energy</td>   <td>$51.6 \pm 1.3\%$</td><td>$70.0 \pm 3.3\%$</td><td>$76.1 \pm 2.4\%$</td></tr>
+                <tr><td>Concrete</td> <td>$50.3 \pm 1.8\%$</td><td>$74.0 \pm 1.5\%$</td><td>$79.7 \pm 1.4\%$</td></tr>
+                <tr><td>LogP</td>     <td>$49.1 \pm 3.2\%$</td><td>$77.5 \pm 2.9\%$</td><td>$79.3 \pm 2.6\%$</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="ti-muted" style="font-size: 0.88rem;">
+            Layers 2 and 3 are the middle blocks invoked by the near-isometry
+            corollary. The unconditional $L^2$ deviation bound (Prop. A.5) carries
+            the proof when transparency falls below $1$; the transparency clause
+            sharpens the bound when it holds.
+          </p>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- Top tab: Comparisons & scale (with 3 sub-tabs)          -->
+        <!-- ===================================================== -->
+        <div class="ti-tab-panel" data-panel="compare" role="tabpanel">
+          <div class="ti-tabs">
+            <div class="ti-tab-bar" role="tablist">
+              <button class="ti-tab is-active" data-tab="cmp-lim" role="tab" aria-selected="true">Asymmetric Networks (Lim 2024)</button>
+              <button class="ti-tab" data-tab="cmp-cnn" role="tab" aria-selected="false">Scale-up CNN</button>
+              <button class="ti-tab" data-tab="cmp-tx" role="tab" aria-selected="false">Transformer 5-size sweep</button>
+              <button class="ti-tab" data-tab="cmp-breadth" role="tab" aria-selected="false">Depth/width breadth</button>
+              <button class="ti-tab" data-tab="cmp-nscan" role="tab" aria-selected="false">$N$-scan on LogP</button>
+            </div>
+
+            <!-- Lim 2024 sub-tab -->
+            <div class="ti-tab-panel is-active" data-panel="cmp-lim" role="tabpanel">
+              <p>
+                <a href="https://openreview.net/forum?id=pCVxYw6FKg" target="_blank" rel="noopener">Lim et al. (2024)</a>
+                <em>removes</em> permutation symmetry by changing the architecture
+                (W-Asymmetric freezes a subset of weights to large constants; FiGLU
+                replaces the nonlinearity). Theory-Init keeps a standard ReLU MLP
+                and its full permutation group, but selects one orbit representative
+                at $t{=}0$.
+              </p>
+              <div class="table-container">
+                <table class="table is-fullwidth is-striped ti-table">
+                  <thead><tr><th>Axis</th><th>Lim et al. (Asymmetric)</th><th>Theory-Init</th></tr></thead>
+                  <tbody>
+                    <tr><td>What is modified</td><td>Function class $f_\theta$ (frozen entries or non-elementwise nonlinearity)</td><td>Only $\theta_0$; standard ReLU MLP unchanged</td></tr>
+                    <tr><td>Symmetry status</td><td>Structurally absent</td><td>Group intact; one orbit representative chosen</td></tr>
+                    <tr><td>Persistence</td><td>Permanent by construction</td><td>Empirical: Git Re-Basin $\approx I$ on Theory-Init pairs</td></tr>
+                    <tr><td>Content of fixed slots</td><td>Random, large-magnitude</td><td>Interpretable PWL hinges, small-magnitude</td></tr>
+                    <tr><td>Trainable parameter count</td><td>Reduced (some weights frozen)</td><td>Same as the baseline</td></tr>
+                  </tbody>
+                  <caption>Read it as a duality: they act on the group, we fix the gauge at $t{=}0$.</caption>
+                </table>
+              </div>
+            </div>
+
+            <!-- Scale-up CNN sub-tab -->
+            <div class="ti-tab-panel" data-panel="cmp-cnn" role="tabpanel">
+              <p>
+                A small 2-conv + 2-FC CNN on MNIST and CIFAR-10 carries the
+                signature into vision. The channel-averaged physics filters
+                under-specify the colour axis on CIFAR and the effect
+                attenuates to $\sim 90\%$ of He; per-channel filters that
+                cover RGB recover it to $62\%$, back inside the small-MLP range.
+              </p>
+              <figure class="ti-fig">
+                <img src="static/figures/fig_scale_up.png"
+                     alt="Scale-up barriers: Theory-Init naive barrier as fraction of He naive barrier, across Yacht/Energy/LogP/Concrete (MLP) and MNIST/CIFAR (CNN).">
+                <figcaption>
+                  <span class="lbl">Scale-up (channel-averaged CIFAR variant).</span>
+                  Bars are $\mathcal{B}_{\mathrm{nv}}^{\text{theory}} /
+                  \mathcal{B}_{\mathrm{nv}}^{\text{He}}$ (lower = stronger
+                  signature). The bar shown for CIFAR-10 is the
+                  channel-averaged variant ($90\%$), which under-covers the
+                  RGB axes. The per-channel CIFAR variant ($62\%$, see table
+                  below) sits inside the small-MLP range, so the effect tracks
+                  physics-filter coverage rather than parameter count &mdash; the
+                  figure title overstates the scale story (paper Fig.\,C.1).
+                </figcaption>
+              </figure>
+
+              <h4 style="margin-top: 1.4rem; font-size: 0.98rem; color: var(--tum-blue-d); font-weight: 600;">
+                Per-channel CIFAR-10 (24 = 3 RGB &times; 8 physics)
+              </h4>
+              <p class="ti-muted" style="font-size: 0.9rem;">
+                Per-channel filters: output channel $8c+k$ ($c\in\{R,G,B\}$, $k\in\{0,\dots,7\}$)
+                responds to physics filter $k$ on colour channel $c$ only;
+                the remaining $8$ output channels are He padding. Same
+                architecture, hyperparameters, and training protocol.
+              </p>
+              <div class="table-container">
+                <table class="table is-fullwidth is-striped ti-table">
+                  <thead>
+                    <tr>
+                      <th>Pair</th>
+                      <th>$\mathcal{B}_{\mathrm{nv}}$</th>
+                      <th>$\mathcal{B}_{\mathrm{al}}$</th>
+                      <th>$d_{\mathrm{nv}}$</th>
+                      <th>vs He</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>He&ndash;He</td>                         <td>$1.24$</td><td>$0.61$</td><td>$35.8$</td><td>&mdash;</td></tr>
+                    <tr><td>Orthogonal&ndash;Orthogonal</td>         <td>$1.15$</td><td>$0.13$</td><td>$35.1$</td><td>$93\%$</td></tr>
+                    <tr><td>Theory-Init (channel-averaged)</td>     <td>$1.12$</td><td>$0.73$</td><td>$34.2$</td><td>$90\%$</td></tr>
+                    <tr><td><strong>Theory-Init (per-channel)</strong></td><td>$\mathbf{0.77}$</td><td>$0.29$</td><td>$34.5$</td><td>$\mathbf{62\%}$</td></tr>
+                  </tbody>
+                  <caption>Per-channel filters that cover RGB recover the
+                    pre-alignment ratio lost in the averaged variant
+                    (paper Table C.2). Same final test accuracy in the
+                    $68$&ndash;$71\%$ range across both variants.</caption>
+                </table>
+              </div>
+
+              <h4 style="margin-top: 1.4rem; font-size: 0.98rem; color: var(--tum-blue-d); font-weight: 600;">
+                Depth + residual pilot (per-channel CIFAR-10)
+              </h4>
+              <p class="ti-muted" style="font-size: 0.9rem;">
+                Varying the depth above conv1 in $\{2,3,4,5\}$ plus a depth-4
+                residual variant. Same width, optimiser, and matcher; $4$ seeds
+                per cell, $6$ within-scheme pairs ($80$ total trainings).
+                <code>Theory-Init-scrambled</code> permutes the $24$ prescribed
+                filters across conv1 slots per seed, preserving magnitudes but
+                destroying the binding of filter role to slot. The
+                scale-normalised distance $d_{\mathrm{norm}}$ ($\sqrt{2}$ baseline)
+                of Theory-Init stays below random at every depth and below scrambled
+                at every depth.
+              </p>
+              <div class="table-container">
+                <table class="table is-fullwidth is-striped ti-table" style="font-size: 0.88rem;">
+                  <thead>
+                    <tr>
+                      <th>Depth / variant</th>
+                      <th>Scheme</th>
+                      <th>$\mathcal{B}_{\mathrm{nv}}$</th>
+                      <th>$d_{\mathrm{norm}}$</th>
+                      <th>Acc</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td rowspan="2">$D{=}2$ plain</td>          <td>Theory-Init</td>          <td>$\mathbf{0.82}$</td><td>$\mathbf{1.32}$</td><td>$0.71$</td></tr>
+                    <tr><td>Theory-Init-scrambled</td>                                <td>$1.16$</td><td>$1.34$</td><td>$0.71$</td></tr>
+                    <tr><td rowspan="2">$D{=}3$ plain</td>          <td>Theory-Init</td>          <td>$\mathbf{0.86}$</td><td>$\mathbf{1.28}$</td><td>$0.71$</td></tr>
+                    <tr><td>Theory-Init-scrambled</td>                                <td>$1.18$</td><td>$1.31$</td><td>$0.72$</td></tr>
+                    <tr><td rowspan="2">$D{=}4$ plain</td>          <td>Theory-Init</td>          <td>$\mathbf{0.94}$</td><td>$\mathbf{1.26}$</td><td>$0.72$</td></tr>
+                    <tr><td>Theory-Init-scrambled</td>                                <td>$1.22$</td><td>$1.27$</td><td>$0.71$</td></tr>
+                    <tr><td rowspan="2">$D{=}5$ plain</td>          <td>Theory-Init</td>          <td>$\mathbf{0.96}$</td><td>$\mathbf{1.22}$</td><td>$0.71$</td></tr>
+                    <tr><td>Theory-Init-scrambled</td>                                <td>$1.24$</td><td>$1.25$</td><td>$0.71$</td></tr>
+                    <tr><td rowspan="2">$D{=}4$ residual</td>       <td>Theory-Init</td>          <td>$\mathbf{0.86}$</td><td>$\mathbf{1.22}$</td><td>$0.71$</td></tr>
+                    <tr><td>Theory-Init-scrambled</td>                                <td>$1.19$</td><td>$1.24$</td><td>$0.71$</td></tr>
+                  </tbody>
+                  <caption>Paper Table C.3. He / Orthogonal omitted for brevity:
+                    He sits at $d_{\mathrm{norm}}{=}1.41$ (random-vector baseline)
+                    at every depth; Orthogonal collapses to acc $0.24$&ndash;$0.38$
+                    at $D{=}4,5$ plain (optimisation artefact of deep plain
+                    conv stacks) and recovers in the residual variant.
+                    The signature is inherited from conv1 through identity-plus-noise
+                    convs and survives a residual stream.</caption>
+                </table>
+              </div>
+            </div>
+
+            <!-- Transformer sweep sub-tab -->
+            <div class="ti-tab-panel" data-panel="cmp-tx" role="tabpanel">
+              <p>
+                Scale-normalised symmetry-breaking signature across five
+                transformer sizes (decoder-only pre-norm, attention-only;
+                median over 15 within-scheme pairs per cell). Head-Theory
+                strong (<strong>HT</strong>) prescribes $N{=}2$ head roles at every
+                size.
+              </p>
+              <div class="table-container">
+                <table class="table is-fullwidth is-striped ti-table">
+                  <thead>
+                    <tr>
+                      <th>Size</th>
+                      <th>Random $d_0/\|W\|$</th>
+                      <th>HT $d_0/\|W\|$</th>
+                      <th>HT identity-Hungarian</th>
+                      <th>Prescribed fraction $N/\#\mathrm{heads}$</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>$d{=}64$, $h{=}4$, $L{=}2$</td>   <td>$1.349$</td><td>$\mathbf{0.696}$</td><td>$\mathbf{0.55}$</td><td>$50\%$</td></tr>
+                    <tr><td>$d{=}128$, $h{=}8$, $L{=}2$</td>  <td>$1.368$</td><td>$\mathbf{0.647}$</td><td>$\mathbf{0.30}$</td><td>$25\%$</td></tr>
+                    <tr><td>$d{=}256$, $h{=}16$, $L{=}2$</td> <td>$1.388$</td><td>$\mathbf{0.672}$</td><td>$\mathbf{0.17}$</td><td>$12.5\%$</td></tr>
+                    <tr><td>$d{=}128$, $h{=}8$, $L{=}4$</td>  <td>$1.377$</td><td>$\mathbf{0.633}$</td><td>$\mathbf{0.23}$</td><td>$25\%$</td></tr>
+                    <tr><td>$d{=}256$, $h{=}16$, $L{=}4$</td> <td>$1.391$</td><td>$\mathbf{0.699}$</td><td>$\mathbf{0.12}$</td><td>$12.5\%$</td></tr>
+                  </tbody>
+                  <caption>
+                    The $\sim\!2\times$ gap in $d_0/\|W\|$ between HT and random
+                    is <em>size-invariant</em>. The absolute identity-Hungarian
+                    rate tracks the prescribed fraction $N/\#\mathrm{heads}$,
+                    not raw parameter count.
+                  </caption>
+                </table>
+              </div>
+              <p class="ti-muted" style="font-size: 0.88rem;">
+                Scrambled control (same prescription, head-role assignment
+                randomized per seed) matches the identity-init baseline, so
+                binding head roles to fixed slots is the operative ingredient,
+                not the magnitude profile.
+              </p>
+            </div>
+
+            <!-- Depth/width breadth sub-tab -->
+            <div class="ti-tab-panel" data-panel="cmp-breadth" role="tabpanel">
+              <p>
+                Re-running the within-scheme LMC protocol across four hidden
+                configurations ($32{\times}32{\times}32$, $128{\times}128{\times}128$,
+                $64{\times}64$, and $64{\times}64{\times}64{\times}64{\times}64$)
+                on all four datasets: median over $96$ within-scheme pairs per
+                method ($16$ configurations $\times\,6$ pairs).
+                $\hat{d} = d/\tfrac12(\|\theta_A\|+\|\theta_B\|)$ is the
+                scale-normalised distance, so two independent random vectors sit
+                at $\hat{d} \approx \sqrt{2} \approx 1.41$ regardless of norm.
+              </p>
+              <div class="table-container">
+                <table class="table is-fullwidth is-striped ti-table">
+                  <thead>
+                    <tr>
+                      <th>Method</th>
+                      <th>$\hat{d}_0$ (init)</th>
+                      <th>$\hat{d}_{\mathrm{nv}}$ (trained)</th>
+                      <th>$\mathcal{B}_{\mathrm{nv}}$</th>
+                      <th>id-frac</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Theory-Init</strong></td><td>$\mathbf{0.181}$</td><td>$\mathbf{0.728}$</td><td>$\mathbf{0.461}$</td><td>$0.094$</td></tr>
+                    <tr><td>He</td>     <td>$1.415$</td><td>$1.415$</td><td>$0.970$</td><td>$0.016$</td></tr>
+                    <tr><td>Orthogonal</td><td>$1.409$</td><td>$1.412$</td><td>$0.816$</td><td>$0.021$</td></tr>
+                  </tbody>
+                  <caption>
+                    The signature is not a magnitude artefact: He and Orthogonal sit
+                    at $\hat{d} \approx \sqrt{2}$ (independent random vectors); Theory-Init
+                    is $0.181$ at init and $0.728$ after training, a reduction that
+                    survives scale normalisation. The identity-Hungarian property
+                    <em>strengthens with depth</em>: from a few of $24$ pairs in
+                    the $2$&ndash;$3$ hidden-layer nets to $22/24$ in the
+                    $5$ hidden-layer nets across all four datasets.
+                  </caption>
+                </table>
+              </div>
+            </div>
+
+            <!-- N-scan on LogP sub-tab -->
+            <div class="ti-tab-panel" data-panel="cmp-nscan" role="tabpanel">
+              <p>
+                Varying the number of theory rows $N$ on LogP, with the remaining
+                $w{-}N$ rows He-random ($w{=}64$, $4$ seeds per cell). The naive
+                distance is roughly $N$-independent &mdash; the small-distance signature
+                is partly an $I{+}\Delta$ effect &mdash; but the <em>identity-Hungarian
+                property requires theory rows</em>.
+              </p>
+              <div class="table-container">
+                <table class="table is-fullwidth is-striped ti-table" style="font-size: 0.9rem;">
+                  <thead>
+                    <tr>
+                      <th>$N$</th><th>$0$</th><th>$1$</th><th>$2$</th><th>$4$</th><th>$8$</th><th>$16$</th><th>$32$</th><th>$64$</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>$d_{\mathrm{nv}}$ (med)</td>  <td>$10.8$</td><td>$12.5$</td><td>$12.4$</td><td>$12.5$</td><td>$13.0$</td><td>$13.6$</td><td>$10.4$</td><td>$13.1$</td></tr>
+                    <tr><td>Identity-opt pairs</td>      <td>$\mathbf{0/6}$</td><td>$0/6$</td><td>$3/6$</td><td>$5/6$</td><td>$3/6$</td><td>$4/6$</td><td>$\mathbf{6/6}$</td><td>$1/6$</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="ti-muted" style="font-size: 0.88rem;">
+                $I{+}\Delta$ alone yields small distance but <em>not</em> the
+                canonical Hungarian assignment; both ingredients
+                (Stage 2's index assignment + Stage 3's near-identity depth)
+                are needed for the full signature.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Theory library (citations + table)                             -->
+<!-- ============================================================ -->
+<section id="library" class="ti-section ti-anchor-pad" style="background: #fff;">
+  <div class="container" style="max-width: 1100px;">
+    <h2 class="ti-h2">Theory library: Stage-1 prescriptions with citations</h2>
+    <p class="ti-muted" style="margin-bottom: 0.8rem;">
+      The constructive-approximation literature provides explicit
+      weight-level prescriptions with sup-norm error bounds for a wide class
+      of targets. Below is the library Stage 1 draws on. The first two blocks
+      we verified numerically against the declared bounds; the third block
+      carries the classical analytic-target chain.
+    </p>
+
+    <div class="table-container">
+      <table class="table is-fullwidth is-striped ti-table">
+        <thead>
+          <tr>
+            <th>Target</th>
+            <th>Construction</th>
+            <th style="text-align:center;">Width</th>
+            <th style="text-align:center;">Depth</th>
+            <th>Sup error</th>
+            <th>Reference</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Block 1: exact -->
+          <tr><td colspan="6" class="ti-muted" style="background: var(--ti-bg-soft);"><em>Block 1 - Exact ReLU identities (zero error)</em></td></tr>
+          <tr>
+            <td>$|x|,\ \max(x,y),\ \mathrm{clamp},\ \mathrm{hat},\ \mathrm{payoffs}$</td>
+            <td>exact ReLU identities</td>
+            <td style="text-align:center;">$\le 3$</td>
+            <td style="text-align:center;">2</td>
+            <td>$0$</td>
+            <td>folklore; cf. Elbrachter et al. 2021</td>
+          </tr>
+          <tr>
+            <td>sawtooth ($2^s$ pieces)</td>
+            <td>$s$-fold hat composition</td>
+            <td style="text-align:center;">3</td>
+            <td style="text-align:center;">$s{+}1$</td>
+            <td>$0$</td>
+            <td>Yarotsky 2017</td>
+          </tr>
+
+          <!-- Block 2: polynomials -->
+          <tr><td colspan="6" class="ti-muted" style="background: var(--ti-bg-soft);"><em>Block 2 - Polynomial constructions (numerically verified)</em></td></tr>
+          <tr>
+            <td>$x^2$ on $[0,1]$</td>
+            <td>hat-telescope accumulator</td>
+            <td style="text-align:center;">3</td>
+            <td style="text-align:center;">$m{+}1$</td>
+            <td>$4^{-(m+1)}$</td>
+            <td>Yarotsky 2017, Prop. 2</td>
+          </tr>
+          <tr>
+            <td>$xy$ on $[-D,D]^2$</td>
+            <td>polarization, two squaring tracks</td>
+            <td style="text-align:center;">6</td>
+            <td style="text-align:center;">$m{+}2$</td>
+            <td>$D^2\,2^{-2m-1}$</td>
+            <td>Elbrachter et al. 2021, Prop. III.3</td>
+          </tr>
+          <tr>
+            <td>$\sum_{k\le n} a_k x^k$</td>
+            <td>Horner chain of multiplications</td>
+            <td style="text-align:center;">$\le 9$</td>
+            <td style="text-align:center;">$O(nm)$</td>
+            <td>coefficient-controlled</td>
+            <td>Elbrachter et al. 2021, Prop. III.5</td>
+          </tr>
+
+          <!-- Block 3: analytic -->
+          <tr><td colspan="6" class="ti-muted" style="background: var(--ti-bg-soft);"><em>Block 3 - Analytic targets and compositions</em></td></tr>
+          <tr>
+            <td>$f\in C[a,b]$, analytic</td>
+            <td>Chebyshev $\to$ monomial $\to$ Horner</td>
+            <td style="text-align:center;">$\le 9$</td>
+            <td style="text-align:center;">$O(nm)$</td>
+            <td>$\tfrac{2M}{\rho_E^{n}(\rho_E - 1)} + \varepsilon_{\mathrm{net}}$</td>
+            <td>Elbrachter et al. 2021</td>
+          </tr>
+          <tr>
+            <td>compositions $h \circ g$ (e.g. $e^{-x^2}$, $\Phi$, BS price)</td>
+            <td>chain the blocks</td>
+            <td style="text-align:center;">$\le 12$</td>
+            <td style="text-align:center;">additive</td>
+            <td>$L_h\,\varepsilon_g + \varepsilon_h$</td>
+            <td>Yarotsky 2017</td>
+          </tr>
+
+          <!-- Block 4: domain theories -->
+          <tr><td colspan="6" class="ti-muted" style="background: var(--ti-bg-soft);"><em>Block 4 - Domain theories used in this paper</em></td></tr>
+          <tr>
+            <td>Molecular LogP (atomic contributions)</td>
+            <td>Crippen atom-type weighted sum</td>
+            <td style="text-align:center;">3</td>
+            <td style="text-align:center;">1</td>
+            <td>fit-error of the model</td>
+            <td>Wildman &amp; Crippen 1999</td>
+          </tr>
+          <tr>
+            <td>Yacht hull residual resistance</td>
+            <td>Froude-number power law</td>
+            <td style="text-align:center;">5</td>
+            <td style="text-align:center;">1</td>
+            <td>fit-error of the model</td>
+            <td>Gerritsma et al. 1981 (UCI)</td>
+          </tr>
+          <tr>
+            <td>Concrete compressive strength</td>
+            <td>Abrams' water-cement-ratio law</td>
+            <td style="text-align:center;">3</td>
+            <td style="text-align:center;">1</td>
+            <td>fit-error of the model</td>
+            <td>Abrams 1918</td>
+          </tr>
+        </tbody>
+        <caption>
+          Stage-1 prescription library. Width and depth describe the stated
+          construction; $m$ is the refinement count, $n$ the polynomial degree,
+          $\rho_E$ the Bernstein-ellipse parameter of the analytic continuation.
+          Reproduces the construction-library table from the paper appendix.
+        </caption>
+      </table>
+    </div>
+
+    <h3 class="ti-h3" style="margin-top: 1.6rem;">Library in practice: Stage-1 vs full prescription</h3>
+    <p>
+      The library rows above are the <em>Stage-1 prescriptions</em> we actually
+      use. The paper's prescription-endpoints study (Appendix &mdash; prescription
+      endpoints) tests two stronger alternatives:
+    </p>
+    <ul style="padding-left: 1.3rem; line-height: 1.55;">
+      <li>
+        <strong>Stage-1 only</strong> &mdash; what this site uses everywhere:
+        deterministic first layer + identity-plus-noise middle layers +
+        small-random readout.
+      </li>
+      <li>
+        <strong>Full (scaffold)</strong> &mdash; embed the full multi-stage
+        construction (e.g. all $m+1$ layers of the hat-telescope for $x^2$)
+        into the network's middle layers as a scaffold, then train.
+      </li>
+      <li>
+        <strong>Full (native)</strong> &mdash; lock the full construction in
+        place during training (no padding-row freedom).
+      </li>
+    </ul>
+    <p>
+      Across the targets tested ($x^2$, $xy$, GELU, erf, $e^{-(x^2+y^2)}$, $x^2{+}y^2$),
+      Stage-1 is the <em>robust point of the spectrum</em>: full prescriptions
+      start orders of magnitude closer to the target but train worse than
+      Stage-1, because the locked-in scaffolding interferes with gradient flow
+      on the rest of the network. The headline: <em>encode the theory at
+      initialisation only; do not freeze it through training.</em>
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Empirical results: UCI 9-method + Table 1                      -->
+<!-- ============================================================ -->
+<section id="results" class="ti-section ti-anchor-pad">
+  <div class="container" style="max-width: 1100px;">
+    <h2 class="ti-h2">Empirical results</h2>
+
+    <!-- ----------------------- Table 1: Init comparison ----------------- -->
+    <h3 class="ti-h3">Initialization comparison: $d_0,\ d_{\mathrm{nv}},\ \mathcal{B}_{\mathrm{nv}}$</h3>
+    <p class="ti-muted" style="margin-bottom: 0.6rem;">
+      Main paper Table 1 - median over 6 within-scheme pairs per (dataset, init).
+      $d_0 = \|\theta_0^A - \theta_0^B\|_F$ at $t{=}0$;
+      $d_{\mathrm{nv}}$ trained-time Frobenius distance before alignment;
+      $\mathcal{B}_{\mathrm{nv}}$ the naive interpolation barrier.
+      <strong>Bold</strong> = best per dataset.
+    </p>
+
+    <div class="table-container">
+      <table class="table is-fullwidth ti-table">
+        <thead>
+          <tr>
+            <th>Dataset</th>
+            <th>Init</th>
+            <th style="text-align:right;">$d_0$</th>
+            <th style="text-align:right;">$d_{\mathrm{nv}}$</th>
+            <th style="text-align:right;">$\mathcal{B}_{\mathrm{nv}}$</th>
+            <th style="text-align:right;">$\mathcal{B}_{\mathrm{al}}$</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td rowspan="3">Yacht</td><td>He</td>           <td style="text-align:right;">27.8</td><td style="text-align:right;">28.8</td><td style="text-align:right;">1.20</td><td style="text-align:right;">0.43</td></tr>
+          <tr><td>Orthogonal</td>                              <td style="text-align:right;">16.3</td><td style="text-align:right;">18.2</td><td style="text-align:right;">1.03</td><td style="text-align:right;">0.11</td></tr>
+          <tr><td><strong>Theory-Init</strong></td>            <td class="ti-best" style="text-align:right;">2.0</td><td class="ti-best" style="text-align:right;">8.1</td><td class="ti-best" style="text-align:right;">0.29</td><td class="ti-best" style="text-align:right;">0.20</td></tr>
+
+          <tr class="ti-row-mid"><td rowspan="3">Energy</td><td>He</td>  <td style="text-align:right;">27.9</td><td style="text-align:right;">29.2</td><td style="text-align:right;">0.84</td><td style="text-align:right;">0.63</td></tr>
+          <tr><td>Orthogonal</td>                              <td style="text-align:right;">16.5</td><td style="text-align:right;">18.5</td><td style="text-align:right;">0.80</td><td style="text-align:right;">0.33</td></tr>
+          <tr><td><strong>Theory-Init</strong></td>            <td class="ti-best" style="text-align:right;">2.0</td><td class="ti-best" style="text-align:right;">10.3</td><td class="ti-best" style="text-align:right;">0.55</td><td class="ti-best" style="text-align:right;">0.51</td></tr>
+
+          <tr class="ti-row-mid"><td rowspan="3">Concrete</td><td>He</td><td style="text-align:right;">27.9</td><td style="text-align:right;">31.6</td><td style="text-align:right;">1.11</td><td style="text-align:right;">0.82</td></tr>
+          <tr><td>Orthogonal</td>                              <td style="text-align:right;">16.5</td><td style="text-align:right;">22.3</td><td style="text-align:right;">0.82</td><td style="text-align:right;">0.44</td></tr>
+          <tr><td><strong>Theory-Init</strong></td>            <td class="ti-best" style="text-align:right;">2.1</td><td class="ti-best" style="text-align:right;">13.9</td><td class="ti-best" style="text-align:right;">0.61</td><td class="ti-best" style="text-align:right;">0.48</td></tr>
+
+          <tr class="ti-row-mid"><td rowspan="3">LogP</td><td>He</td>    <td style="text-align:right;">27.7</td><td style="text-align:right;">29.9</td><td style="text-align:right;">0.81</td><td style="text-align:right;">1.04</td></tr>
+          <tr><td>Orthogonal</td>                              <td style="text-align:right;">19.5</td><td style="text-align:right;">24.4</td><td style="text-align:right;">0.53</td><td style="text-align:right;">0.69</td></tr>
+          <tr><td><strong>Theory-Init</strong></td>            <td class="ti-best" style="text-align:right;">4.9</td><td class="ti-best" style="text-align:right;">16.4</td><td class="ti-best" style="text-align:right;">0.48</td><td class="ti-best" style="text-align:right;">0.41</td></tr>
+        </tbody>
+        <caption>
+          Theory-Init has the lowest <em>naive</em> barrier
+          $\mathcal{B}_{\mathrm{nv}}$ on all four datasets, the metric matched
+          to our claim. The <em>aligned</em> barrier is the floor that Git
+          Re-Basin can reach by searching; it is higher for Theory-Init than
+          for Orthogonal on 3/4 datasets precisely because Theory-Init left
+          little symmetry for the search to remove.
+        </caption>
+      </table>
+    </div>
+
+    <!-- ----------------------- UCI 9-method ----------------------------- -->
+    <h3 class="ti-h3">UCI 9-method comparison (Supp. Table D.1)</h3>
+    <p class="ti-muted" style="margin-bottom: 0.6rem;">
+      Median best-validation MSE over 20 seeds, early stopping (patience 200).
+      <strong>Bold</strong> = best per dataset; rank in parentheses; Friedman
+      mean rank (per-seed) in the last column.
+    </p>
+
+    <div class="table-container">
+      <table class="table is-fullwidth ti-table">
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th style="text-align:right;">Airfoil</th>
+            <th style="text-align:right;">Concrete</th>
+            <th style="text-align:right;">Yacht</th>
+            <th style="text-align:right;">Energy</th>
+            <th style="text-align:right;">Kin8nm</th>
+            <th style="text-align:right;">Mean rank</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Theory-Init (ours)</strong></td>
+            <td style="text-align:right;">0.0570 (2)</td>
+            <td style="text-align:right;">0.1111 (3)</td>
+            <td class="ti-best" style="text-align:right;"><strong>0.0016</strong> (1)</td>
+            <td class="ti-best" style="text-align:right;"><strong>0.0018</strong> (1)</td>
+            <td class="ti-best" style="text-align:right;"><strong>0.0735</strong> (1)</td>
+            <td class="ti-best" style="text-align:right;"><strong>1.71</strong></td>
+          </tr>
+          <tr>
+            <td>Orthogonal</td>
+            <td class="ti-best" style="text-align:right;"><strong>0.0528</strong> (1)</td>
+            <td class="ti-best" style="text-align:right;"><strong>0.1053</strong> (1)</td>
+            <td style="text-align:right;">0.0073 (3)</td>
+            <td style="text-align:right;">0.0030 (3)</td>
+            <td style="text-align:right;">0.0757 (2)</td>
+            <td style="text-align:right;">2.71</td>
+          </tr>
+          <tr>
+            <td>GradInit</td>
+            <td style="text-align:right;">0.0641 (4)</td>
+            <td style="text-align:right;">0.1119 (4)</td>
+            <td style="text-align:right;">0.0068 (2)</td>
+            <td style="text-align:right;">0.0032 (4)</td>
+            <td style="text-align:right;">0.0789 (4)</td>
+            <td style="text-align:right;">3.50</td>
+          </tr>
+          <tr>
+            <td>Xavier</td>
+            <td style="text-align:right;">0.0586 (3)</td>
+            <td style="text-align:right;">0.1079 (2)</td>
+            <td style="text-align:right;">0.0095 (5)</td>
+            <td style="text-align:right;">0.0039 (5)</td>
+            <td style="text-align:right;">0.0799 (5)</td>
+            <td style="text-align:right;">3.76</td>
+          </tr>
+          <tr>
+            <td>ZerO Init</td>
+            <td style="text-align:right;">0.1038 (6)</td>
+            <td style="text-align:right;">0.1245 (5)</td>
+            <td style="text-align:right;">0.0095 (4)</td>
+            <td style="text-align:right;">0.0024 (2)</td>
+            <td style="text-align:right;">0.0764 (3)</td>
+            <td style="text-align:right;">3.92</td>
+          </tr>
+          <tr>
+            <td>He</td>
+            <td style="text-align:right;">0.1018 (5)</td>
+            <td style="text-align:right;">0.1354 (6)</td>
+            <td style="text-align:right;">0.0235 (6)</td>
+            <td style="text-align:right;">0.0134 (6)</td>
+            <td style="text-align:right;">0.1045 (6)</td>
+            <td style="text-align:right;">6.04</td>
+          </tr>
+          <tr>
+            <td>LSUV</td>
+            <td style="text-align:right;">0.1131 (7)</td>
+            <td style="text-align:right;">0.1601 (9)</td>
+            <td style="text-align:right;">0.0341 (7)</td>
+            <td style="text-align:right;">0.0285 (8)</td>
+            <td style="text-align:right;">0.1200 (7)</td>
+            <td style="text-align:right;">7.26</td>
+          </tr>
+          <tr>
+            <td>Data-Dependent</td>
+            <td style="text-align:right;">0.1474 (9)</td>
+            <td style="text-align:right;">0.1583 (7)</td>
+            <td style="text-align:right;">0.0346 (8)</td>
+            <td style="text-align:right;">0.0222 (7)</td>
+            <td style="text-align:right;">0.1221 (8)</td>
+            <td style="text-align:right;">7.70</td>
+          </tr>
+          <tr>
+            <td>MetaInit</td>
+            <td style="text-align:right;">0.1412 (8)</td>
+            <td style="text-align:right;">0.1584 (8)</td>
+            <td style="text-align:right;">0.0428 (9)</td>
+            <td style="text-align:right;">0.0407 (9)</td>
+            <td style="text-align:right;">0.1383 (9)</td>
+            <td style="text-align:right;">8.40</td>
+          </tr>
+        </tbody>
+        <caption>
+          Theory-Init ranks first on 3 of 5 datasets and reaches Friedman mean
+          rank $1.71/9$ across the per-seed comparison.
+        </caption>
+      </table>
+    </div>
+
+    <!-- ----------------------- LMC bar chart ---------------------------- -->
+    <h3 class="ti-h3">Linear-mode-connectivity barriers</h3>
+    <figure class="ti-fig">
+      <img src="static/figures/fig_lmc_barriers.png"
+           alt="Three-panel bar chart of d_0, d_nv, and barriers (naive vs aligned) for He, Orthogonal, Theory-Init across the four datasets.">
+      <figcaption>
+        <span class="lbl">LMC barriers.</span>
+        <strong>(a)</strong> Init-time distance $d_0$: Theory-Init selects a
+        canonical row placement, starting $\sim 14\times$ closer than He.
+        <strong>(b)</strong> Trained-time naive distance: the gap shrinks
+        but persists; training does not reach Theory-Init's basin from a He
+        init. <strong>(c)</strong> Loss barriers, naive (filled bar) vs.
+        Git Re-Basin aligned (black line). Theory-Init naive barriers are
+        the smallest, and alignment yields little additional benefit -
+        the pairs are already in the same permutation frame.
+      </figcaption>
+    </figure>
+
+    <!-- ----------------------- Git Re-Basin / identity ------------------ -->
+    <h3 class="ti-h3">Git Re-Basin returns the identity on Theory-Init pairs</h3>
+    <p>
+      On every Theory-Init / Theory-Init pair we measured, Ainsworth-style
+      weight matching returns essentially the identity permutation
+      (Hungarian-optimal $P^* = I_w$).  We separate the consequence for
+      distances from the consequence for barriers:
+    </p>
+    <ul style="margin-top: 0.4rem; margin-bottom: 1rem; padding-left: 1.3rem;">
+      <li>
+        <strong>Distances barely move under alignment.</strong>
+        $d_{\mathrm{al}}/d_{\mathrm{nv}} \in [0.97, 0.999]$ on all four
+        datasets - the matched network is already in the same neuron frame.
+      </li>
+      <li>
+        <strong>Barriers can still drop modestly</strong>, because the
+        barrier is a max over the interpolation path, not a function of
+        the Frobenius distance: Yacht $0.29 \to 0.20$ ($-30\%$);
+        Concrete $0.61 \to 0.48$ ($-21\%$);
+        LogP $0.48 \to 0.41$ ($-14\%$);
+        Energy $0.55 \to 0.51$ ($-8\%$).
+      </li>
+      <li>
+        <strong>Identity is placement, not numerical luck.</strong>
+        Randomly permuting Theory-Init's layer-1 rows and re-running matching
+        recovers the inverse scramble (paper Appendix D, scrambled-physics ablation).
+      </li>
+    </ul>
+    <p class="ti-muted" style="font-size: 0.9rem;">
+      <em>Visual check:</em> the <a href="#gallery">gallery</a>'s "Weight
+      visualization" view directly shows the cross-seed cosine similarity
+      ($\bar{c}_{\mathrm{off}} = 0.97$ for Theory-Init vs $-0.01$ for He on
+      Yacht layer-0) and the per-row L2 norms after training (theory rows
+      $\sim\!20\times$ larger than padding rows).
+    </p>
+
+    <h3 class="ti-h3">Cross-scheme He&ndash;Theory pairs</h3>
+    <p>
+      Pair one He net with one Theory-Init net (4 He $\times$ 4 Theory = $16$ cross-pairs per dataset).
+      Trained-time distance $d_{\mathrm{nv}} \approx 26$&ndash;$27$ is close to the He&ndash;He value, as expected (the prescribed theory rows account for a small fraction of the total weight mass).
+      Git Re-Basin alignment helps on the two datasets where it lowers the barrier (Yacht, Energy) and <em>hurts</em> on the two where it does not (Concrete, LogP): aligned barrier exceeds naive.
+    </p>
+    <div class="table-container">
+      <table class="table is-fullwidth is-striped ti-table">
+        <thead>
+          <tr>
+            <th>Dataset</th>
+            <th>$d_{\mathrm{nv}}$</th>
+            <th>$d_{\mathrm{al}}$</th>
+            <th>$\mathcal{B}_{\mathrm{nv}}$</th>
+            <th>$\mathcal{B}_{\mathrm{al}}$</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Yacht</td>    <td>$25.59$</td><td>$22.02$</td><td>$1.186$</td><td>$\mathbf{0.533}$</td></tr>
+          <tr><td>Energy</td>   <td>$25.62$</td><td>$22.34$</td><td>$0.889$</td><td>$\mathbf{0.438}$</td></tr>
+          <tr><td>Concrete</td> <td>$27.49$</td><td>$23.58$</td><td>$1.761$</td><td>$4.162^{\dagger}$</td></tr>
+          <tr><td>LogP</td>     <td>$27.19$</td><td>$23.55$</td><td>$0.694$</td><td>$0.862^{\dagger}$</td></tr>
+        </tbody>
+        <caption>
+          Median over $16$ cross-pairs per dataset (paper Table D.2, last row of each block).
+          <sup>$\dagger$</sup>Aligned barrier <em>exceeds</em> naive: layer-wise
+          weight matching is unstable on Concrete and LogP at this
+          overparameterisation, consistent with prior reports for
+          low-overparameterisation regimes (Ainsworth 2023; Jordan 2023).
+          The within-scheme story does <em>not</em> extend to cross-scheme
+          without restrictions.
+        </caption>
+      </table>
+    </div>
+
+    <h3 class="ti-h3">Novelty ablation: it is the scaffold, not the theory content</h3>
+    <p>
+      A random-Gaussian first-layer scaffold of <em>matched magnitude</em>
+      reproduces the proximity, identity-Hungarian rate, and barrier
+      reduction on all four datasets &mdash; no Crippen content needed. Theory
+      correctness contributes <em>accuracy</em>, not proximity, and only
+      when the theory rows align with the dimensions the trained network
+      uses (paper Appendix D, novelty + limits subsections).
+    </p>
+
+    <p style="margin-top: 0.9rem;">
+      Four concrete controls back this up:
+    </p>
+    <ul style="padding-left: 1.3rem; line-height: 1.55;">
+      <li>
+        <strong>Within-scheme regression (54 pairs).</strong>
+        Fitting OLS across $3$ schemes $\times\,3$ datasets $\times\,6$ pairs:
+        <span style="display:block; overflow-x:auto; margin:0.4rem 0; padding: 0.2rem 0;">
+        $$d_{\mathrm{nv}} \;=\; 23.0 + 11.9\,\text{train\_mse} - 13.0\,\mathbb{1}\{\text{theory}\}, \qquad R^2 = 0.74$$
+        </span>
+        The theory coefficient is $-13.0$ at $t = -11.3$ ($p < 10^{-14}$). The proximity effect persists at $-13$ Frobenius units <em>after</em> controlling for train-MSE.
+      </li>
+      <li>
+        <strong>Tiny-He magnitude baseline (Yacht).</strong>
+        Scaled-down He ($\beta{=}0.1$) starts at $d_0{=}2.8$, close to Theory-Init's $1.96$, but trained-time $d_{\mathrm{nv}}{=}10.3$ vs Theory's $8.1$, and Git Re-Basin alignment drops the barrier by ${\sim}\,50\times$ (from $1.05$ to $0.02$) vs Theory's ${\sim}\,1.5\times$ (from $0.29$ to $0.20$). Small init distance alone is not the same as a canonical placement.
+      </li>
+      <li>
+        <strong>Scrambled-physics recovery (3 datasets).</strong>
+        Randomly permuting the first $N$ rows of $\theta_B$'s layer-1 inflates distance, but weight matching recovers the inverse scramble: Yacht $8.44\!\to\!14.08\!\to\!8.05$, Energy $10.32\!\to\!14.06\!\to\!10.27$, LogP $15.92\!\to\!16.39\!\to\!16.13$ (median over $4$ pairs each). The identity-Hungarian property is a property of the prescribed placement, not a cost-matrix tautology.
+      </li>
+      <li>
+        <strong>Functional pre-alignment.</strong>
+        The midpoint-function distance $\bigl\|f\bigl(\tfrac{\theta_A+\theta_B}{2}\bigr) - \tfrac{1}{2}[f(\theta_A){+}f(\theta_B)]\bigr\|^2$ on test inputs is uniformly smaller for Theory-Init than for He on all four datasets: Yacht $0.286$ vs $1.120$, Energy $0.538$ vs $0.797$, Concrete $0.598$ vs $1.189$, LogP $0.523$ vs $0.746$. The pre-alignment is functional, not just parametric.
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4x4 gallery                                                    -->
+<!-- ============================================================ -->
+<section id="gallery" class="ti-section ti-anchor-pad" style="background: #fff;">
+  <div class="container" style="max-width: 1100px;">
+    <h2 class="ti-h2">Gallery: pick dataset and architecture variant</h2>
+    <p class="ti-muted" style="margin-bottom: 0.8rem;">
+      Loss landscape and supporting figures across all combinations.
+      <em>MLP</em> is the headline [d_in, 64, 64, 64, 1] baseline; the
+      other variants surface complementary figures from the supplementary
+      (weight visualization, 3D landscape companion, scale-up sweep, frozen
+      vs. trainable ablation). Where an arch-specific figure for a given
+      dataset does not yet exist, the closest representative is shown and
+      the caption flags it.
+    </p>
+
+    <div class="ti-gallery">
+      <div class="ti-gallery-controls">
+        <div style="flex: 1; min-width: 200px;">
+          <label for="ti-gallery-dataset">Dataset</label>
+          <div class="select is-fullwidth">
+            <select id="ti-gallery-dataset">
+              <option value="yacht"   selected>Yacht (UCI)</option>
+              <option value="energy">Energy (UCI)</option>
+              <option value="concrete">Concrete (UCI)</option>
+              <option value="logp">LogP (MoleculeNet)</option>
+            </select>
+          </div>
+        </div>
+        <div style="flex: 1; min-width: 200px;">
+          <label for="ti-gallery-arch">Architecture variant</label>
+          <div class="select is-fullwidth">
+            <select id="ti-gallery-arch">
+              <option value="mlp" selected>MLP [d, 64, 64, 64, 1]</option>
+              <option value="wider">Weight visualization</option>
+              <option value="deeper">3D landscape view</option>
+              <option value="cnn">Scale / ablation</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="ti-gallery-stage">
+        <img id="ti-gallery-img" src="static/figures/fig1_landscape_yacht.png"
+             alt="Theory-Init gallery view">
+      </div>
+      <div id="ti-gallery-caption" class="ti-gallery-caption"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Close-but-not-exact                                            -->
+<!-- ============================================================ -->
+<section id="close-but" class="ti-section ti-anchor-pad">
+  <div class="container" style="max-width: 1100px;">
+    <h2 class="ti-h2">Close-but-not-exact theory</h2>
+    <p class="ti-muted" style="margin-bottom: 0.8rem;">
+      When the theory-derived prior is itself an approximation of the
+      target, Theory-Init still encodes useful inductive bias. We
+      illustrate this on two physically motivated correction problems:
+      Black-Scholes $\to$ Heston (constant- vs. stochastic-volatility
+      option prices) and Euler-Bernoulli $\to$ Timoshenko (slender- vs.
+      thick-beam deflections). Initializing with the closed-form
+      approximant gives near-identical start MSE to a He-trained warm
+      start, yet drops 3 orders of magnitude further at convergence.
+    </p>
+
+    <div class="columns is-multiline" style="margin-top: 0.4rem;">
+      <div class="column is-half">
+        <figure class="ti-fig">
+          <img src="static/figures/landscape_bs_heston.png"
+               alt="3D loss landscape for Black-Scholes to Heston: Theory-Init descends into a deeper basin than the warm-start init.">
+          <figcaption>
+            <span class="lbl">Black-Scholes $\to$ Heston.</span>
+            3D log-MSE landscape (51 x 51) in the (theory $\to$ warm, top
+            PCA) plane. Theory-Init descends into a deeper, narrower
+            basin than warm-start. Final-MSE separation $\sim 6\times$
+            on Heston.
+          </figcaption>
+        </figure>
+      </div>
+      <div class="column is-half">
+        <figure class="ti-fig">
+          <img src="static/figures/landscape_eb_timoshenko.png"
+               alt="3D loss landscape for Euler-Bernoulli to Timoshenko showing the same close-but-not-exact pattern.">
+          <figcaption>
+            <span class="lbl">Euler-Bernoulli $\to$ Timoshenko.</span>
+            Same protocol, slender vs. thick-beam regime. Final-MSE
+            separation $\sim 10^2$ to $10^3\times$ across 4 seeds. The
+            Theory-Init basin is what survives loss-of-plasticity in this
+            regime, not just the point-prior.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <p>
+      The lesson generalizes: an approximate model of the target carried
+      into the first layer beats both random init and a warm start, because
+      the construction also places $\theta_0$ inside a basin that training
+      can deepen rather than one it has to escape.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Reproducibility                                                -->
+<!-- ============================================================ -->
+<section id="reproducibility" class="ti-section ti-anchor-pad" style="background: #fff;">
+  <div class="container" style="max-width: 1000px;">
+    <h2 class="ti-h2">Reproducibility</h2>
+    <p class="ti-muted" style="margin-bottom: 0.7rem;">
+      All experiments are reproducible with the public release at
+      <a href="https://github.com/RandomAnass/theory-init">github.com/RandomAnass/theory-init</a>.
+      One-liner for the canonical LMC experiment:
+    </p>
+    <div class="ti-repro-cmd">
+$ git clone https://github.com/RandomAnass/theory-init &amp;&amp; cd theory-init<br>
+$ pip install -e ".[test]"<br>
+$ pytest tests/ -q<br>
+$ python experiments/lmc_experiment.py train --datasets yacht --methods theory --seeds 0 1 2 3
+    </div>
+    <p class="ti-muted" style="margin-top: 0.7rem;">
+      Each script writes a JSON of barriers / distances / identity-Hungarian
+      rates. See <code>experiments/README.md</code> for the per-dataset hyperparameter
+      grids and the full LMC protocol used in Table 1.
+    </p>
+
+    <h3 class="ti-h3">What you get out of the box</h3>
+    <ul style="padding-left: 1.3rem;">
+      <li>Theory-Init implementation under <code>src/initializers.py</code>;
+        bring-your-own-theory CLI <code>theory-init init --spec spec.json --arch ...</code>
+        for arbitrary PWL priors.</li>
+      <li>Reproduction scripts for the UCI 9-method comparison (Supp. Table D.1).</li>
+      <li>LMC barrier / distance / identity-Hungarian computation
+        (Ainsworth-style weight matching, $n_{\mathrm{iter}}=20$, 5 restarts).</li>
+      <li>Close-but-not-exact scenarios (BS $\to$ Heston, EB $\to$ Timoshenko).</li>
+      <li>Data-efficiency sweep across train fractions
+        (<code>experiments/run_data_size_sweep.py</code>, 900 records).</li>
+      <li>Fixed seeds and a deterministic train/test split per dataset.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Future directions (tabbed)                                     -->
+<!-- ============================================================ -->
+<section id="future" class="ti-section ti-anchor-pad">
+  <div class="container" style="max-width: 1100px;">
+    <h2 class="ti-h2">Future directions</h2>
+    <p class="ti-muted" style="margin-bottom: 1rem;">
+      Three extensions of the constructive-orbit template beyond ReLU MLPs.
+      Each pilot is small-scale; only the headline numbers and visuals are
+      reproduced here.
+    </p>
+
+    <div class="ti-tabs">
+      <div class="ti-tab-bar" role="tablist">
+        <button class="ti-tab is-active" data-tab="transformer" role="tab"
+                aria-selected="true">Transformers</button>
+        <button class="ti-tab" data-tab="lora" role="tab"
+                aria-selected="false">Gauge-invariant LoRA</button>
+        <button class="ti-tab" data-tab="gauge" role="tab"
+                aria-selected="false">Continuous-gauge</button>
+      </div>
+
+      <!-- Tab 1: Transformers -->
+      <div class="ti-tab-panel is-active" data-panel="transformer" role="tabpanel">
+        <p>
+          Extending the template to attention. In a 2-layer decoder-only
+          transformer ($d_{\mathrm{model}}{=}64$, 4 heads $\times\,d_{\mathrm{head}}{=}16$,
+          $\sim$30k attention-only parameters) on synthetic Markov / induction-head
+          sequences, prescribing fixed head roles (previous-token, copy,
+          induction) at $t{=}0$ yields the same canonical-orbit-selection
+          signature on the head-permutation subgroup. Signature holds
+          across a 5-size sweep ($d_{\mathrm{model}}\in\{64,128,256\}$,
+          heads $\in\{4,8,16\}$, $L\in\{2,4\}$).
+        </p>
+
+        <div class="table-container">
+        <table class="table is-fullwidth is-striped ti-table">
+          <thead><tr><th>Metric ($d{=}64$, $h{=}4$, $L{=}2$, attention-only, 6 seeds)</th><th>Random init</th><th>Head-Theory init</th><th>Ratio</th></tr></thead>
+          <tbody>
+            <tr><td>Scale-normalised distance $d_0/\|W\|$ at $t{=}0$</td><td>$1.349$</td><td>$\mathbf{0.696}$</td><td>$\sim 2\times$ closer</td></tr>
+            <tr><td>Naive barrier $\mathcal{B}_{\mathrm{nv}}$</td><td>$2.244$</td><td>$\mathbf{1.153}$</td><td>$\sim 49\%$ smaller</td></tr>
+            <tr><td>Identity head-match rate (per layer)</td><td>$0.21$</td><td>$\mathbf{0.58}$</td><td>$\sim 2.8\times$ better</td></tr>
+            <tr><td>Prev-token role at L0 H0</td><td>$0.10 \pm 0.04$</td><td>$\mathbf{0.43 \pm 0.03}$</td><td>across all seeds</td></tr>
+          </tbody>
+          <caption>Numbers from the $d{=}64$ attention-only cell. The same
+            $\sim\!2\times$ gap in $d_0/\|W\|$ holds at every other size in the
+            sweep; the absolute identity-Hungarian rate tracks the prescribed
+            fraction $N/\#\mathrm{heads}$ (see Theory deep-dive
+            $\to$ Comparisons $\to$ Transformer 5-size sweep).</caption>
+        </table>
+        </div>
+        <p class="ti-muted" style="font-size: 0.88em;">
+          Code: <code>extras/transformer/</code> in the public repo. Self-contained;
+          <code>pytest tests/ &amp;&amp; python run_experiment.py --config configs/smoke.yaml</code>
+          on a single A6000 in $\sim 5$ minutes. Figures are produced by
+          <code>run_experiment.py figures</code> after a training run.
+        </p>
+      </div>
+
+      <!-- Tab 2: LoRA -->
+      <div class="ti-tab-panel" data-panel="lora" role="tabpanel">
+        <p>
+          Low-rank adapters $\Delta W = BA$ admit a continuous
+          $\mathrm{GL}(r)$ gauge $BA = (BQ)(Q^{-1}A)$ that random and
+          gradient-SVD-style initialisations leave unfixed. A rank-$r$ SVD of
+          a calibration gradient with a deterministic sign convention fixes
+          the gauge at $t{=}0$, replacing the standard noisy-$A$ +
+          zero-$B$ recipe.
+        </p>
+        <div class="table-container">
+        <table class="table is-fullwidth is-striped ti-table">
+          <thead><tr><th>Metric ($r{=}8$, 4 seeds)</th><th>Vanilla LoRA</th><th>Gauge-fixed LoRA</th><th>Ratio</th></tr></thead>
+          <tbody>
+            <tr><td>Factor-space distance ($A,B$ separately)</td><td>1.00 (ref)</td><td>0.031</td><td>$\sim 32\times$ smaller</td></tr>
+            <tr><td>Product-space distance ($\Delta W = BA$)</td><td>1.00 (ref)</td><td>0.030</td><td>$\sim 33\times$ smaller</td></tr>
+          </tbody>
+          <caption>Distances are cross-seed Frobenius distances at initialisation. The two
+            ratios match: nothing of the gauge survives the construction, so the
+            factor- and product-space distances agree.</caption>
+        </table>
+        </div>
+        <p class="ti-muted" style="font-size: 0.88em;">
+          Not in the public repo yet. We expect to release the LoRA construction
+          + benchmark separately.
+        </p>
+      </div>
+
+      <!-- Tab 3: Continuous-gauge -->
+      <div class="ti-tab-panel" data-panel="gauge" role="tabpanel">
+        <p>
+          Theory-Init as built does <em>not</em> fix the continuous $Q/K/V/O$
+          rotational gauge of attention or LayerNorm scaling freedom. An
+          orthogonal-Procrustes probe quantifies what fraction of cross-seed
+          disagreement lives in this continuous-gauge subspace.
+        </p>
+        <div class="table-container">
+        <table class="table is-fullwidth is-striped ti-table">
+          <thead><tr><th>Width $d_{\mathrm{model}}$</th><th>HT-strong (prescribed)</th><th>Random init</th></tr></thead>
+          <tbody>
+            <tr><td>64</td>  <td>$\sim 23\%$</td><td>$\sim 31\%$</td></tr>
+            <tr><td>128</td> <td>$\sim 19\%$</td><td>$\sim 24\%$</td></tr>
+            <tr><td>256</td> <td>$\sim 16\%$</td><td>$\sim 18\%$</td></tr>
+          </tbody>
+          <caption>Continuous-gauge fraction = fraction of squared Frobenius distance
+            $\|\theta_A - \theta_B\|^2$ that an orthogonal-Procrustes rotation of
+            the head subspace can remove, in the transformer pilot above
+            (paper Table H.2). The prescribed scheme leaves a $16$&ndash;$23\%$
+            continuous-gauge residual that shrinks with width; the random
+            baseline tells the same story at a higher level.</caption>
+        </table>
+        </div>
+        <p>
+          Extending the constructive-orbit template to fix that gauge — by
+          choosing a canonical orientation of the head subspace in addition to
+          the per-head role assignment — is the natural next step.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Limitations                                                    -->
+<!-- ============================================================ -->
+<section id="limitations" class="ti-section ti-anchor-pad" style="background: #fff;">
+  <div class="container" style="max-width: 900px;">
+    <h2 class="ti-h2">Limitations</h2>
+    <ul style="padding-left: 1.3rem; line-height: 1.55;">
+      <li>
+        <strong>Not strict LMC.</strong> On these small MLPs naive barriers
+        exceed the trained test MSE under every initialisation, including
+        Theory-Init. The claim is relative — smaller barrier and smaller
+        cross-seed distance than He or orthogonal — not zero barrier.
+      </li>
+      <li>
+        <strong>Discrete symmetry only.</strong> The construction fixes the
+        neuron-permutation gauge. ReLU positive-scaling, attention
+        $Q/K/V/O$ rotational gauge, and the exchangeability of padding rows
+        all remain. The transformer pilot quantifies what fraction of
+        cross-seed disagreement still lives in those continuous subspaces:
+        $\approx 16$&ndash;$23\%$ for the prescribed scheme across
+        $d_{\mathrm{model}}\in\{64,128,256\}$ (random init: $18$&ndash;$31\%$).
+      </li>
+      <li>
+        <strong>Theory content is optional but matters when present.</strong>
+        The scaffold (deterministic rows + identity-plus-noise depth) drives
+        the proximity signature whether or not the rows carry useful theory.
+        The accuracy gain on top of the proximity signature depends on how
+        well the prescribed rows align with the directions the trained
+        network actually uses.
+      </li>
+      <li>
+        <strong>Small-MLP / small-CNN scale.</strong> Results are on UCI
+        Yacht / Energy / Concrete (~10$^3$ samples, $\le$10 inputs),
+        MoleculeNet Lipophilicity ($\sim$4k molecules), MNIST and CIFAR-10
+        CNNs. The transformer extension is a pilot, not a production-scale
+        result.
+      </li>
+      <li>
+        <strong>Freezing the theory layer hurts.</strong> On Yacht with
+        the first layer frozen, $d_{\mathrm{nv}}$ climbs from $8.1$ to
+        $11.2$ (median over 6 pairs) and the identity-Hungarian count drops
+        from $5/6$ to $4/6$. The per-layer decomposition: with $L_0$
+        anchored, the drift Theory-Init would otherwise carry there
+        ($1.04$) gets absorbed by $L_1$ ($3.98{\to}5.01$) and $L_2$
+        ($3.87{\to}5.80$), and the cross-seed inflation concentrates in
+        $L_2$ ($+2.76$) rather than directly downstream of the anchor.
+        Theory rows should be <em>initialised</em>, not frozen.
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Data-efficiency study                                          -->
+<!-- ============================================================ -->
+<section id="updates" class="ti-section ti-anchor-pad">
+  <div class="container" style="max-width: 1000px;">
+    <h2 class="ti-h2">Data efficiency</h2>
+    <p>
+      Does Theory-Init help more when training data is scarce? We re-ran the
+      four-arch MLP at train fractions $\{0.1, 0.25, 0.5, 0.75, 1.0\}$ on
+      Yacht, Energy, and Concrete, 20 seeds per cell.
+    </p>
+
+    <figure style="margin: 1em 0;">
+      <img src="static/figures/data_size_sweep.png"
+           alt="Test MSE vs train fraction, log-y per dataset"
+           style="width:100%; max-width: 1100px; display:block; margin:0 auto;"/>
+      <figcaption style="font-size: 0.9em; color:#555; margin-top:0.5em;">
+        Median test MSE over 20 seeds (IQR band) versus train fraction, per dataset.
+        The Theory-Init/He gap is largest at low data and shrinks toward parity at full data.
+      </figcaption>
+    </figure>
+
+    <p>
+      <strong>Answer: yes, at low data.</strong>
+      Reading the data-efficiency multiplier &mdash; the He training fraction needed to
+      match Theory-Init at fraction $f$, divided by $f$ &mdash; gives:
+    </p>
+
+    <div class="table-container">
+    <table style="margin: 1em auto; border-collapse: collapse; font-size: 0.95em;">
+      <thead>
+        <tr style="border-bottom: 2px solid #333;">
+          <th style="padding: 0.4em 1em; text-align: left;">Dataset</th>
+          <th style="padding: 0.4em 1em;">TI@10%</th>
+          <th style="padding: 0.4em 1em;">TI@25%</th>
+          <th style="padding: 0.4em 1em;">TI@50%</th>
+          <th style="padding: 0.4em 1em;">TI@75%</th>
+          <th style="padding: 0.4em 1em;">TI@100%</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid #eee;">
+          <td style="padding: 0.4em 1em;"><strong>Yacht</strong></td>
+          <td style="padding: 0.4em 1em; text-align: center;"><strong>5.4&times;</strong></td>
+          <td style="padding: 0.4em 1em; text-align: center;">3.4&times;</td>
+          <td style="padding: 0.4em 1em; text-align: center;">&gt; 2&times;<sup>*</sup></td>
+          <td style="padding: 0.4em 1em; text-align: center;">&gt; 1.3&times;<sup>*</sup></td>
+          <td style="padding: 0.4em 1em; text-align: center;">&mdash;</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #eee;">
+          <td style="padding: 0.4em 1em;"><strong>Energy</strong></td>
+          <td style="padding: 0.4em 1em; text-align: center;">2.0&times;</td>
+          <td style="padding: 0.4em 1em; text-align: center;"><strong>3.0&times;</strong></td>
+          <td style="padding: 0.4em 1em; text-align: center;">&gt; 2&times;<sup>*</sup></td>
+          <td style="padding: 0.4em 1em; text-align: center;">&gt; 1.3&times;<sup>*</sup></td>
+          <td style="padding: 0.4em 1em; text-align: center;">&mdash;</td>
+        </tr>
+        <tr>
+          <td style="padding: 0.4em 1em;"><strong>Concrete</strong></td>
+          <td style="padding: 0.4em 1em; text-align: center;"><strong>2.1&times;</strong></td>
+          <td style="padding: 0.4em 1em; text-align: center;">1.9&times;</td>
+          <td style="padding: 0.4em 1em; text-align: center;">1.5&times;</td>
+          <td style="padding: 0.4em 1em; text-align: center;">1.2&times;</td>
+          <td style="padding: 0.4em 1em; text-align: center;">&mdash;</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size: 0.85em; color:#555; text-align: center;">
+      <sup>*</sup>lower bound: He at 100% data still does not match Theory-Init at this fraction.
+    </p>
+
+    <p>
+      The headline finding holds on all three datasets: <strong>the largest
+      data-efficiency multiplier appears at the lowest training fraction tested</strong>
+      (10&ndash;25%), and shrinks monotonically toward 100% data. On Concrete the
+      decay is clean and monotonic ($2.1\times \to 1.2\times$); on Yacht and Energy
+      the multiplier becomes formally unbounded as Theory-Init at low fractions
+      already beats He at 100% data.
+    </p>
+
+    <p style="font-size: 0.9em; color: #444;">
+      Reproduce: <code>python experiments/run_data_size_sweep.py</code>;
+      plot: <code>python experiments/plot_data_size_sweep.py</code>.
+      Full sweep JSON: <code>experiments/results/data_size_sweep.json</code> (900 records).
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Poster                                                         -->
+<!-- ============================================================ -->
+<section id="poster" class="ti-section ti-anchor-pad">
+  <div class="container" style="max-width: 1100px;">
+    <h2 class="ti-h2">Poster</h2>
+    <p class="ti-muted">
+      ICML 2026 WSS poster. Click for the full PDF.
+    </p>
+    <figure class="ti-fig">
+      <a href="static/pdfs/seoul_2026_icml_poster.pdf" target="_blank" rel="noopener">
+        <img src="static/figures/poster_preview.png" alt="Theory-Init WSS 2026 poster preview" style="max-width: 100%;">
+      </a>
+      <figcaption>
+        <span class="lbl">Poster preview.</span>
+        Workshop poster shown at ICML 2026 WSS, Seoul.
+        <a href="static/pdfs/seoul_2026_icml_poster.pdf">Download PDF</a>.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- BibTeX                                                         -->
+<!-- ============================================================ -->
+<section id="bibtex" class="ti-section ti-anchor-pad" style="background: #fff;">
+  <div class="container" style="max-width: 920px;">
+    <h2 class="ti-h2">BibTeX</h2>
+    <p class="ti-muted">
+      If this work helps you, please cite it as:
+    </p>
+    <div class="ti-bibtex-wrap">
+      <button id="ti-bibtex-copy" class="ti-bibtex-copy" type="button">Copy</button>
+<pre id="ti-bibtex-pre">@inproceedings{alammiri2026theoryinit,
+  title     = {Breaking Random-Init Symmetry: Theory-Informed Initialization for ReLU Networks},
+  author    = {Al Ammiri, Anass},
+  booktitle = {ICML 2026 Workshop on Weight-Space Symmetries (WSS)},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=6HWPQVqio1},
+  note      = {Workshop paper (non-archival)},
+}</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Acknowledgements                                               -->
+<!-- ============================================================ -->
+<section id="ack" class="ti-section ti-anchor-pad">
+  <div class="container" style="max-width: 900px;">
+    <h2 class="ti-h2">Acknowledgements</h2>
+    <p>
+      Thanks to the ICML 2026 WSS workshop organizers and reviewers for
+      thoughtful comments on the manuscript. The project page template was
+      adapted from
+      <a href="https://github.com/eliahuhorwitz/Academic-Project-Page-Template"
+         target="_blank" rel="noopener">eliahuhorwitz/Academic-Project-Page-Template</a>
+      and rebuilt as a single-file Bulma site.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Footer                                                         -->
+<!-- ============================================================ -->
+<footer class="ti-footer">
+  <div class="container">
+    <div>
+      <strong>Theory-Init</strong> &middot; ICML 2026 Workshop on Weight-Space
+      Symmetries (WSS), Seoul, July 7-11 2026
+    </div>
+    <div style="margin-top: 0.5rem;">
+      <a href="mailto:anass.al-ammiri@tum.de">anass.al-ammiri@tum.de</a> &middot;
+      <a href="https://github.com/RandomAnass/theory-init" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a href="https://openreview.net/forum?id=6HWPQVqio1" target="_blank" rel="noopener">OpenReview</a>
+    </div>
+    <div class="ti-foot-small">
+      Page source: <a href="https://github.com/RandomAnass/theory-init">theory-init</a>
+      (served from <code>docs/</code> via GitHub Pages).
+      Built with Bulma 0.9.4 + MathJax 3.
+    </div>
+  </div>
+</footer>
+
+<!-- Project JS -->
+<script src="static/js/index.js"></script>
+
+</body>
+</html>

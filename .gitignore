@@ -1,0 +1,18 @@
+experiments/data/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+results/**/checkpoints*/
+results/figures/
+
+# Local pre-release diagnostic tooling — not for public distribution.
+.site_lint.py
+.site_interactive_test.py
+.burger_screenshot.py
+.find_overflow.py
+.tab_screenshot.py
+.theory_screenshots.py
+.site_screenshots/
+.cleanup_decisions.log

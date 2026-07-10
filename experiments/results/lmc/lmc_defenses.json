@@ -1,0 +1,642 @@
+{
+  "init_distances": [
+    {
+      "dataset": "yacht",
+      "method": "he",
+      "seed_A": 0,
+      "seed_B": 1,
+      "init_dist": 27.464901839327762
+    },
+    {
+      "dataset": "yacht",
+      "method": "he",
+      "seed_A": 0,
+      "seed_B": 2,
+      "init_dist": 27.43691468686916
+    },
+    {
+      "dataset": "yacht",
+      "method": "he",
+      "seed_A": 0,
+      "seed_B": 3,
+      "init_dist": 27.501672449151503
+    },
+    {
+      "dataset": "yacht",
+      "method": "he",
+      "seed_A": 1,
+      "seed_B": 2,
+      "init_dist": 28.121099905548416
+    },
+    {
+      "dataset": "yacht",
+      "method": "he",
+      "seed_A": 1,
+      "seed_B": 3,
+      "init_dist": 28.270306525944836
+    },
+    {
+      "dataset": "yacht",
+      "method": "he",
+      "seed_A": 2,
+      "seed_B": 3,
+      "init_dist": 28.422015105609468
+    },
+    {
+      "dataset": "yacht",
+      "method": "theory",
+      "seed_A": 0,
+      "seed_B": 1,
+      "init_dist": 1.973641369802079
+    },
+    {
+      "dataset": "yacht",
+      "method": "theory",
+      "seed_A": 0,
+      "seed_B": 2,
+      "init_dist": 1.932972474297785
+    },
+    {
+      "dataset": "yacht",
+      "method": "theory",
+      "seed_A": 0,
+      "seed_B": 3,
+      "init_dist": 2.003219459798103
+    },
+    {
+      "dataset": "yacht",
+      "method": "theory",
+      "seed_A": 1,
+      "seed_B": 2,
+      "init_dist": 1.9486736800480629
+    },
+    {
+      "dataset": "yacht",
+      "method": "theory",
+      "seed_A": 1,
+      "seed_B": 3,
+      "init_dist": 1.9400710503451728
+    },
+    {
+      "dataset": "yacht",
+      "method": "theory",
+      "seed_A": 2,
+      "seed_B": 3,
+      "init_dist": 1.9950094209133697
+    },
+    {
+      "dataset": "yacht",
+      "method": "orthogonal",
+      "seed_A": 0,
+      "seed_B": 1,
+      "init_dist": 16.374450415759984
+    },
+    {
+      "dataset": "yacht",
+      "method": "orthogonal",
+      "seed_A": 0,
+      "seed_B": 2,
+      "init_dist": 16.2477830832854
+    },
+    {
+      "dataset": "yacht",
+      "method": "orthogonal",
+      "seed_A": 0,
+      "seed_B": 3,
+      "init_dist": 16.453192257640495
+    },
+    {
+      "dataset": "yacht",
+      "method": "orthogonal",
+      "seed_A": 1,
+      "seed_B": 2,
+      "init_dist": 16.319791490735355
+    },
+    {
+      "dataset": "yacht",
+      "method": "orthogonal",
+      "seed_A": 1,
+      "seed_B": 3,
+      "init_dist": 16.26967206138864
+    },
+    {
+      "dataset": "yacht",
+      "method": "orthogonal",
+      "seed_A": 2,
+      "seed_B": 3,
+      "init_dist": 16.41696969346338
+    },
+    {
+      "dataset": "energy",
+      "method": "he",
+      "seed_A": 0,
+      "seed_B": 1,
+      "init_dist": 27.73607382631585
+    },
+    {
+      "dataset": "energy",
+      "method": "he",
+      "seed_A": 0,
+      "seed_B": 2,
+      "init_dist": 27.650754263266364
+    },
+    {
+      "dataset": "energy",
+      "method": "he",
+      "seed_A": 0,
+      "seed_B": 3,
+      "init_dist": 27.43454289847355
+    },
+    {
+      "dataset": "energy",
+      "method": "he",
+      "seed_A": 1,
+      "seed_B": 2,
+      "init_dist": 28.116128595323225
+    },
+    {
+      "dataset": "energy",
+      "method": "he",
+      "seed_A": 1,
+      "seed_B": 3,
+      "init_dist": 28.29665424580878
+    },
+    {
+      "dataset": "energy",
+      "method": "he",
+      "seed_A": 2,
+      "seed_B": 3,
+      "init_dist": 28.244554633112244
+    },
+    {
+      "dataset": "energy",
+      "method": "theory",
+      "seed_A": 0,
+      "seed_B": 1,
+      "init_dist": 2.045245168597248
+    },
+    {
+      "dataset": "energy",
+      "method": "theory",
+      "seed_A": 0,
+      "seed_B": 2,
+      "init_dist": 2.024082575147066
+    },
+    {
+      "dataset": "energy",
+      "method": "theory",
+      "seed_A": 0,
+      "seed_B": 3,
+      "init_dist": 2.0394701762144383
+    },
+    {
+      "dataset": "energy",
+      "method": "theory",
+      "seed_A": 1,
+      "seed_B": 2,
+      "init_dist": 2.03147841350217
+    },
+    {
+      "dataset": "energy",
+      "method": "theory",
+      "seed_A": 1,
+      "seed_B": 3,
+      "init_dist": 2.0534903261658592
+    },
+    {
+      "dataset": "energy",
+      "method": "theory",
+      "seed_A": 2,
+      "seed_B": 3,
+      "init_dist": 2.0124058330129935
+    },
+    {
+      "dataset": "energy",
+      "method": "orthogonal",
+      "seed_A": 0,
+      "seed_B": 1,
+      "init_dist": 16.501193136136354
+    },
+    {
+      "dataset": "energy",
+      "method": "orthogonal",
+      "seed_A": 0,
+      "seed_B": 2,
+      "init_dist": 16.348487921874394
+    },
+    {
+      "dataset": "energy",
+      "method": "orthogonal",
+      "seed_A": 0,
+      "seed_B": 3,
+      "init_dist": 16.5745099863699
+    },
+    {
+      "dataset": "energy",
+      "method": "orthogonal",
+      "seed_A": 1,
+      "seed_B": 2,
+      "init_dist": 16.425457768059232
+    },
+    {
+      "dataset": "energy",
+      "method": "orthogonal",
+      "seed_A": 1,
+      "seed_B": 3,
+      "init_dist": 16.384725639453244
+    },
+    {
+      "dataset": "energy",
+      "method": "orthogonal",
+      "seed_A": 2,
+      "seed_B": 3,
+      "init_dist": 16.557316368618846
+    },
+    {
+      "dataset": "e2_logp",
+      "method": "he",
+      "seed_A": 0,
+      "seed_B": 1,
+      "init_dist": 27.888464826123343
+    },
+    {
+      "dataset": "e2_logp",
+      "method": "he",
+      "seed_A": 0,
+      "seed_B": 2,
+      "init_dist": 27.66938915007135
+    },
+    {
+      "dataset": "e2_logp",
+      "method": "he",
+      "seed_A": 0,
+      "seed_B": 3,
+      "init_dist": 27.431508497028297
+    },
+    {
+      "dataset": "e2_logp",
+      "method": "he",
+      "seed_A": 1,
+      "seed_B": 2,
+      "init_dist": 27.900508603783894
+    },
+    {
+      "dataset": "e2_logp",
+      "method": "he",
+      "seed_A": 1,
+      "seed_B": 3,
+      "init_dist": 27.656516510555523
+    },
+    {
+      "dataset": "e2_logp",
+      "method": "he",
+      "seed_A": 2,
+      "seed_B": 3,
+      "init_dist": 27.686086518942332
+    },
+    {
+      "dataset": "e2_logp",
+      "method": "theory",
+      "seed_A": 0,
+      "seed_B": 1,
+      "init_dist": 4.819903968097925
+    },
+    {
+      "dataset": "e2_logp",
+      "method": "theory",
+      "seed_A": 0,
+      "seed_B": 2,
+      "init_dist": 4.854927456615086
+    },
+    {
+      "dataset": "e2_logp",
+      "method": "theory",
+      "seed_A": 0,
+      "seed_B": 3,
+      "init_dist": 4.857105354502857
+    },
+    {
+      "dataset": "e2_logp",
+      "method": "theory",
+      "seed_A": 1,
+      "seed_B": 2,
+      "init_dist": 4.922612702650079
+    },
+    {
+      "dataset": "e2_logp",
+      "method": "theory",
+      "seed_A": 1,
+      "seed_B": 3,
+      "init_dist": 4.85953389267859
+    },
+    {
+      "dataset": "e2_logp",
+      "method": "theory",
+      "seed_A": 2,
+      "seed_B": 3,
+      "init_dist": 4.86156715394339
+    },
+    {
+      "dataset": "e2_logp",
+      "method": "orthogonal",
+      "seed_A": 0,
+      "seed_B": 1,
+      "init_dist": 19.630402422293134
+    },
+    {
+      "dataset": "e2_logp",
+      "method": "orthogonal",
+      "seed_A": 0,
+      "seed_B": 2,
+      "init_dist": 19.405068711829383
+    },
+    {
+      "dataset": "e2_logp",
+      "method": "orthogonal",
+      "seed_A": 0,
+      "seed_B": 3,
+      "init_dist": 19.67119775406217
+    },
+    {
+      "dataset": "e2_logp",
+      "method": "orthogonal",
+      "seed_A": 1,
+      "seed_B": 2,
+      "init_dist": 19.513951608239317
+    },
+    {
+      "dataset": "e2_logp",
+      "method": "orthogonal",
+      "seed_A": 1,
+      "seed_B": 3,
+      "init_dist": 19.384115054682045
+    },
+    {
+      "dataset": "e2_logp",
+      "method": "orthogonal",
+      "seed_A": 2,
+      "seed_B": 3,
+      "init_dist": 19.531211454559287
+    },
+    {
+      "dataset": "concrete",
+      "method": "he",
+      "seed_A": 0,
+      "seed_B": 1,
+      "init_dist": 27.73607382631585
+    },
+    {
+      "dataset": "concrete",
+      "method": "he",
+      "seed_A": 0,
+      "seed_B": 2,
+      "init_dist": 27.650754263266364
+    },
+    {
+      "dataset": "concrete",
+      "method": "he",
+      "seed_A": 0,
+      "seed_B": 3,
+      "init_dist": 27.43454289847355
+    },
+    {
+      "dataset": "concrete",
+      "method": "he",
+      "seed_A": 1,
+      "seed_B": 2,
+      "init_dist": 28.116128595323225
+    },
+    {
+      "dataset": "concrete",
+      "method": "he",
+      "seed_A": 1,
+      "seed_B": 3,
+      "init_dist": 28.29665424580878
+    },
+    {
+      "dataset": "concrete",
+      "method": "he",
+      "seed_A": 2,
+      "seed_B": 3,
+      "init_dist": 28.244554633112244
+    },
+    {
+      "dataset": "concrete",
+      "method": "theory",
+      "seed_A": 0,
+      "seed_B": 1,
+      "init_dist": 2.0711585672956305
+    },
+    {
+      "dataset": "concrete",
+      "method": "theory",
+      "seed_A": 0,
+      "seed_B": 2,
+      "init_dist": 2.106379828459533
+    },
+    {
+      "dataset": "concrete",
+      "method": "theory",
+      "seed_A": 0,
+      "seed_B": 3,
+      "init_dist": 2.143780864457944
+    },
+    {
+      "dataset": "concrete",
+      "method": "theory",
+      "seed_A": 1,
+      "seed_B": 2,
+      "init_dist": 2.070268345757817
+    },
+    {
+      "dataset": "concrete",
+      "method": "theory",
+      "seed_A": 1,
+      "seed_B": 3,
+      "init_dist": 2.076187305270051
+    },
+    {
+      "dataset": "concrete",
+      "method": "theory",
+      "seed_A": 2,
+      "seed_B": 3,
+      "init_dist": 2.0677720923542973
+    },
+    {
+      "dataset": "concrete",
+      "method": "orthogonal",
+      "seed_A": 0,
+      "seed_B": 1,
+      "init_dist": 16.501193136136354
+    },
+    {
+      "dataset": "concrete",
+      "method": "orthogonal",
+      "seed_A": 0,
+      "seed_B": 2,
+      "init_dist": 16.348487921874394
+    },
+    {
+      "dataset": "concrete",
+      "method": "orthogonal",
+      "seed_A": 0,
+      "seed_B": 3,
+      "init_dist": 16.5745099863699
+    },
+    {
+      "dataset": "concrete",
+      "method": "orthogonal",
+      "seed_A": 1,
+      "seed_B": 2,
+      "init_dist": 16.425457768059232
+    },
+    {
+      "dataset": "concrete",
+      "method": "orthogonal",
+      "seed_A": 1,
+      "seed_B": 3,
+      "init_dist": 16.384725639453244
+    },
+    {
+      "dataset": "concrete",
+      "method": "orthogonal",
+      "seed_A": 2,
+      "seed_B": 3,
+      "init_dist": 16.557316368618846
+    }
+  ],
+  "scramble_ablation": [
+    {
+      "dataset": "yacht",
+      "pair": "theory_s0-s1",
+      "n_physics": 62,
+      "d_baseline": 8.027232281201982,
+      "d_baseline_aligned": 8.027232281201982,
+      "baseline_perm_is_identity": true,
+      "d_scrambled": 13.767391662494337,
+      "d_recovered": 7.991872220689722,
+      "recovery_perm_is_identity": false
+    },
+    {
+      "dataset": "yacht",
+      "pair": "theory_s0-s2",
+      "n_physics": 62,
+      "d_baseline": 8.679864952651979,
+      "d_baseline_aligned": 8.526586308368838,
+      "baseline_perm_is_identity": false,
+      "d_scrambled": 14.10235053803246,
+      "d_recovered": 8.992889864739373,
+      "recovery_perm_is_identity": false
+    },
+    {
+      "dataset": "yacht",
+      "pair": "theory_s0-s3",
+      "n_physics": 62,
+      "d_baseline": 8.635413987754253,
+      "d_baseline_aligned": 8.331490551436941,
+      "baseline_perm_is_identity": false,
+      "d_scrambled": 14.057434586298069,
+      "d_recovered": 8.117852544091875,
+      "recovery_perm_is_identity": false
+    },
+    {
+      "dataset": "yacht",
+      "pair": "theory_s1-s2",
+      "n_physics": 62,
+      "d_baseline": 8.245264435353734,
+      "d_baseline_aligned": 7.675204237508886,
+      "baseline_perm_is_identity": false,
+      "d_scrambled": 14.856585518884579,
+      "d_recovered": 7.834645558899904,
+      "recovery_perm_is_identity": false
+    },
+    {
+      "dataset": "energy",
+      "pair": "theory_s0-s1",
+      "n_physics": 62,
+      "d_baseline": 10.051016741300742,
+      "d_baseline_aligned": 9.939669765700753,
+      "baseline_perm_is_identity": false,
+      "d_scrambled": 13.853134886966116,
+      "d_recovered": 9.919569723243185,
+      "recovery_perm_is_identity": false
+    },
+    {
+      "dataset": "energy",
+      "pair": "theory_s0-s2",
+      "n_physics": 62,
+      "d_baseline": 10.745496649168798,
+      "d_baseline_aligned": 10.73203802868953,
+      "baseline_perm_is_identity": false,
+      "d_scrambled": 14.469389269903212,
+      "d_recovered": 10.682125490793249,
+      "recovery_perm_is_identity": false
+    },
+    {
+      "dataset": "energy",
+      "pair": "theory_s0-s3",
+      "n_physics": 62,
+      "d_baseline": 9.88713321080892,
+      "d_baseline_aligned": 9.797768992459638,
+      "baseline_perm_is_identity": false,
+      "d_scrambled": 13.751148136181119,
+      "d_recovered": 9.801553088625205,
+      "recovery_perm_is_identity": false
+    },
+    {
+      "dataset": "energy",
+      "pair": "theory_s1-s2",
+      "n_physics": 62,
+      "d_baseline": 10.594412834559495,
+      "d_baseline_aligned": 10.594412834559495,
+      "baseline_perm_is_identity": true,
+      "d_scrambled": 14.260292500848523,
+      "d_recovered": 10.622657729751358,
+      "recovery_perm_is_identity": false
+    },
+    {
+      "dataset": "e2_logp",
+      "pair": "theory_s0-s1",
+      "n_physics": 64,
+      "d_baseline": 14.024999215396221,
+      "d_baseline_aligned": 13.81557698885971,
+      "baseline_perm_is_identity": false,
+      "d_scrambled": 14.50008323104961,
+      "d_recovered": 13.673743445758051,
+      "recovery_perm_is_identity": false
+    },
+    {
+      "dataset": "e2_logp",
+      "pair": "theory_s0-s2",
+      "n_physics": 64,
+      "d_baseline": 15.673712128111394,
+      "d_baseline_aligned": 15.610685816591326,
+      "baseline_perm_is_identity": false,
+      "d_scrambled": 16.16921380584852,
+      "d_recovered": 15.771613816687259,
+      "recovery_perm_is_identity": false
+    },
+    {
+      "dataset": "e2_logp",
+      "pair": "theory_s0-s3",
+      "n_physics": 64,
+      "d_baseline": 16.16210489748051,
+      "d_baseline_aligned": 16.089925407586673,
+      "baseline_perm_is_identity": false,
+      "d_scrambled": 16.616164020869817,
+      "d_recovered": 16.5436596514155,
+      "recovery_perm_is_identity": false
+    },
+    {
+      "dataset": "e2_logp",
+      "pair": "theory_s1-s2",
+      "n_physics": 64,
+      "d_baseline": 16.61365437754799,
+      "d_baseline_aligned": 16.34424018041078,
+      "baseline_perm_is_identity": false,
+      "d_scrambled": 16.98920215169665,
+      "d_recovered": 16.498015317490403,
+      "recovery_perm_is_identity": false
+    }
+  ]
+}

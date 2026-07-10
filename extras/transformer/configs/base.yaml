@@ -1,0 +1,81 @@
+## Base experiment config — synthetic Markov / induction-head task,
+## tiny 2-layer transformer.
+
+experiment_name: t1_baseline
+out_root: results
+log_root: logs
+ckpt_root: checkpoints
+
+# Data
+data:
+  vocab_size: 32          # alphabet size (excluding BOS)
+  seq_len: 64
+  n_triggers: 4
+  trigger_rate: 0.10
+  bigram_temp: 1.0
+  induction_strength: 0.95
+  seed: 42
+  n_train: 8192
+  n_val: 1024
+  n_test: 1024
+
+# Model
+model:
+  d_model: 64
+  n_heads: 4
+  d_head: 16
+  n_layers: 2
+  use_mlp: true
+  mlp_mult: 4
+  pos_embed: learned        # 'learned' | 'sinusoidal'
+  tie_unembed: false
+  pre_norm: true
+  attn_dropout: 0.0
+  resid_dropout: 0.0
+  layer_norm_eps: 1.0e-5
+
+# Training
+train:
+  epochs: 30
+  batch_size: 256
+  lr: 3.0e-4
+  weight_decay: 0.0
+  grad_clip: 1.0
+  eval_every_epoch: 1
+  log_every_step: 200
+  n_workers: 0
+  use_amp: false
+  label_smoothing: 0.0
+
+# Init schemes to compare
+init_schemes:
+  - random
+  - identity
+  - head_theory_strong       # epsilon = 0.05
+  - head_theory_moderate     # epsilon = 0.20
+  - head_theory_scrambled    # negative control: scrambled head roles
+
+head_theory:
+  pad_sigma: 0.02
+  use_mlp_random: true
+
+head_theory_strong:
+  epsilon: 0.05
+  head_strength: 1.0
+
+head_theory_moderate:
+  epsilon: 0.20
+  head_strength: 1.0
+
+seeds: [0, 1, 2, 3]
+
+# LMC barrier protocol
+lmc:
+  n_alphas: 21
+  match_n_restarts: 1
+  eval_batch_size: 256
+
+device: cuda
+
+deterministic: true
+log_level: INFO

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "theory-init"
+version = "0.1.0"
+description = "Theory-Informed Initialization for ReLU Networks (Breaking Random-Init Symmetry, ICML 2026 Workshop)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {file = "LICENSE"}
+dependencies = [
+  "openpyxl>=3.0",  # Energy .xlsx
+  "xlrd>=2.0",      # Concrete .xls
+  "pyyaml>=6.0",    # configs.py load/save_yaml_config
+  "torch>=2.0",
+  "torchvision>=0.15",  # CNN experiments (MNIST/CIFAR-10) import this at module load
+  "numpy>=1.23",
+  "scipy>=1.10",
+  "scikit-learn>=1.2",
+  "pandas>=1.5",
+  "matplotlib>=3.6",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+# Molecular LogP experiment (experiments/run_molecular.py). RDKit is required;
+# deepchem is one of two ways to fetch the MoleculeNet Lipophilicity CSV (the
+# other is a direct S3 download, used automatically if deepchem is absent).
+molecular = ["rdkit>=2022.9", "deepchem>=2.7"]
+
+[project.scripts]
+# Bring-your-own-theory CLI: build Theory-Init weights from a PWL spec and
+# optionally train on a user-supplied dataset.  See src/byo_theory.py.
+theory-init = "byo_theory:main"
+
+# src/ modules are exposed as top-level imports (model, initializers, ...).
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["model", "initializers", "trainer", "targets", "configs", "analysis", "byo_theory"]

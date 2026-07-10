@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Breaking Random-Init Symmetry: Theory-Informed Initialization for ReLU Networks"
+authors:
+  - family-names: "Al Ammiri"
+    given-names: "Anass"
+    affiliation: "Technical University of Munich"
+    email: "anass.al-ammiri@tum.de"
+preferred-citation:
+  type: conference-paper
+  title: "Breaking Random-Init Symmetry: Theory-Informed Initialization for ReLU Networks"
+  authors:
+    - family-names: "Al Ammiri"
+      given-names: "Anass"
+      affiliation: "Technical University of Munich"
+  year: 2026
+  collection-title: "ICML 2026 Workshop on Weight-Space Symmetries (WSS)"
+  url: "https://openreview.net/forum?id=6HWPQVqio1"
+repository-code: "https://github.com/RandomAnass/theory-init"
